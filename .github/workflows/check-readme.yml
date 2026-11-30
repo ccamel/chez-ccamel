@@ -30,7 +30,7 @@ jobs:
         uses: actions/checkout@v7.0.1
 
       - name: Install Nix
-        uses: cachix/install-nix-action@v31
+        uses: cachix/install-nix-action@v32
 
       - name: Check generated README
         run: nix run --inputs-from ./nix-config nixpkgs#just -- check-readme
