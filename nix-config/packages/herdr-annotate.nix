@@ -6,15 +6,15 @@
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "herdr-annotate";
   # managed by update-resource
-  version = "0.12.1-unstable-2026-11-26";
+  version = "0.14.0-unstable-2026-11-30";
 
   src = fetchFromGitHub {
     owner = "plannotator";
     repo = "herdr-annotate";
     # managed by update-resource
-    rev = "65eed2761187e4fe78f85d33d9120867e62c0531";
+    rev = "ba3ca14e00cdcb01d6833b064c731ba3efe2cac0";
     # managed by update-resource
-    hash = "sha256-7jf1p1EnkKo1su/H3hm9TMHchi8T06TopGv46L7TkAU=";
+    hash = "sha256-0yBGfRUBGgm6b1aMunBo6ssuh6G35uZzpAsoXNkKqVk=";
   };
 
   cargoRoot = "rust";
