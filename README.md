@@ -197,6 +197,7 @@ Infrastructure and platform engineering.
 | [gcloud v537.0.0](https://cloud.google.com/sdk/gcloud) | Google Cloud command-line interface. |
 | [Helm v3.19.1](https://helm.sh/) | Kubernetes package manager. |
 | [Helmfile v1.1.9](https://helmfile.readthedocs.io/) | Declarative Helm chart deployment tool. |
+| [Hostkeep v0.2.1](https://github.com/volodymyr-malishevskyi/hostkeep) | Terminal UI and command-line editor for hosts files. |
 | [k9s v0.50.16](https://k9scli.io/) | Terminal UI for Kubernetes. |
 | [kubectl v1.34.3](https://kubernetes.io/docs/reference/kubectl/) | Kubernetes command-line tool. |
 | [Kustomize v5.8.0](https://kustomize.io/) | Kubernetes configuration customization tool. |

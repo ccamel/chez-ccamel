@@ -78,6 +78,7 @@
           apm = pkgs.callPackage ./packages/apm.nix { };
           livediff = pkgs.callPackage ./packages/livediff.nix { };
           kdbx = pkgs.callPackage ./packages/kdbx.nix { };
+          hostkeep = pkgs.callPackage ./packages/hostkeep.nix { };
         in
         {
           inherit
@@ -94,6 +95,7 @@
             rtk
             livediff
             kdbx
+            hostkeep
             qmd
             lig
             apm

@@ -106,6 +106,15 @@
     };
   }
   {
+    package = { hostkeep, ... }: hostkeep;
+    documentation = {
+      name = "Hostkeep";
+      description = "Terminal UI and command-line editor for hosts files.";
+      url = "https://github.com/volodymyr-malishevskyi/hostkeep";
+      visibility = "public";
+    };
+  }
+  {
     package = { pkgs, ... }: pkgs.trivy;
     documentation = {
       name = "Trivy";
