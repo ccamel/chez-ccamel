@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 
-SECTIONS = ("core", "neovim_plugins", "agentic", "devops")
+SECTIONS = ("agentic", "core", "neovim_plugins", "devops")
 README_SYSTEM = "x86_64-linux"
 NEOVIM_LOCKFILE = Path("nix-config/home/modules/neovim/config/lazy-lock.json")
 
@@ -174,7 +174,7 @@ def render_agentic_section(section: dict[str, Any]) -> str:
         rows.extend(
             [
                 "",
-                f"#### {group['name']}",
+                f"### {group['name']}",
                 "",
                 group["description"],
                 "",

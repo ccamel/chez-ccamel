@@ -5,10 +5,7 @@
 }:
 
 let
-  toolboxes = {
-    agentic = import ./toolboxes/agentic.nix;
-    devops = import ./toolboxes/devops.nix;
-  };
+  devopsToolbox = import ./toolboxes/devops.nix;
 
   documentationFor =
     descriptors:
@@ -23,27 +20,27 @@ let
       builtins.filter (descriptor: (descriptor.readmeGroup or null) == group) descriptors
     );
 
-  agenticToolbox = toolboxes.agentic ++ (import ./toolboxes/omp-extensions.nix);
+  agenticPackages = (import ./agentic/packages.nix) ++ (import ./agentic/omp-extensions.nix);
   agenticGroups = [
     {
       name = "Harnesses";
       description = "The control plane for agent sessions, tool access, configuration, and observable work.";
-      items = documentationForGroup "Harnesses" agenticToolbox;
+      items = documentationForGroup "Harnesses" agenticPackages;
     }
     {
       name = "Coding agents";
       description = "The interchangeable specialist CLIs run within the wider workflow.";
-      items = documentationForGroup "Coding agents" agenticToolbox;
+      items = documentationForGroup "Coding agents" agenticPackages;
     }
     {
       name = "Extensions and integrations";
-      description = "Harness capabilities installed declaratively with the toolbox.";
-      items = documentationForGroup "Extensions and integrations" agenticToolbox;
+      description = "The integrations that make my harnesses feel at home.";
+      items = documentationForGroup "Extensions and integrations" agenticPackages;
     }
     {
       name = "Operating tools";
       description = "Tools for coordination, context, inspection, and efficient terminal output.";
-      items = documentationForGroup "Operating tools" agenticToolbox;
+      items = documentationForGroup "Operating tools" agenticPackages;
     }
   ];
 in
@@ -60,8 +57,8 @@ in
     (import ./home/modules/ghostty/readme.nix { inherit pkgs; })
   ];
   agentic = {
-    description = "My terminal-native playground for building software alongside a small herd of AI agents.";
+    description = "The pieces that make it mine:";
     groups = agenticGroups;
   };
-  devops = documentationFor toolboxes.devops;
+  devops = documentationFor devopsToolbox;
 }

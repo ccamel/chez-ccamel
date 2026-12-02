@@ -50,17 +50,16 @@ def neovim_plugins() -> dict[str, dict[str, str]]:
 
 def readme_fixture() -> str:
     return """manual prefix
+<!-- BEGIN_GENERATED_AGENTIC -->
+old agentic
+<!-- END_GENERATED_AGENTIC -->
+manual middle
 <!-- BEGIN_GENERATED_CORE -->
 old core
 <!-- END_GENERATED_CORE -->
 <!-- BEGIN_GENERATED_NEOVIM_PLUGINS -->
 old Neovim plugins
 <!-- END_GENERATED_NEOVIM_PLUGINS -->
-
-manual middle
-<!-- BEGIN_GENERATED_AGENTIC -->
-old agentic
-<!-- END_GENERATED_AGENTIC -->
 manual next
 <!-- BEGIN_GENERATED_DEVOPS -->
 old devops
@@ -119,7 +118,7 @@ class GenerateReadmeTest(unittest.TestCase):
                 (
                     "Agentic context",
                     "",
-                    "#### Harnesses",
+                    "### Harnesses",
                     "",
                     "Harness context",
                     "",
@@ -127,7 +126,7 @@ class GenerateReadmeTest(unittest.TestCase):
                     "| --- | --- |",
                     "| [Agent v1.2.3](https://example.invalid/Agent) | Agent |",
                     "",
-                    "#### Extensions",
+                    "### Extensions",
                     "",
                     "Extension context",
                     "",
@@ -156,17 +155,16 @@ class GenerateReadmeTest(unittest.TestCase):
         self.assertEqual(
             GENERATOR.replace_generated_sections(readme_fixture(), tables),
             """manual prefix
+<!-- BEGIN_GENERATED_AGENTIC -->
+agentic table
+<!-- END_GENERATED_AGENTIC -->
+manual middle
 <!-- BEGIN_GENERATED_CORE -->
 core table
 <!-- END_GENERATED_CORE -->
 <!-- BEGIN_GENERATED_NEOVIM_PLUGINS -->
 Neovim plugin table
 <!-- END_GENERATED_NEOVIM_PLUGINS -->
-
-manual middle
-<!-- BEGIN_GENERATED_AGENTIC -->
-agentic table
-<!-- END_GENERATED_AGENTIC -->
 manual next
 <!-- BEGIN_GENERATED_DEVOPS -->
 devops table
@@ -190,12 +188,12 @@ manual suffix
             )
 
     def test_rejects_reversed_markers(self) -> None:
-        reversed_markers = """<!-- BEGIN_GENERATED_CORE -->
+        reversed_markers = """<!-- BEGIN_GENERATED_AGENTIC -->
+<!-- END_GENERATED_AGENTIC -->
+<!-- BEGIN_GENERATED_CORE -->
 <!-- BEGIN_GENERATED_NEOVIM_PLUGINS -->
 <!-- END_GENERATED_CORE -->
 <!-- END_GENERATED_NEOVIM_PLUGINS -->
-<!-- BEGIN_GENERATED_AGENTIC -->
-<!-- END_GENERATED_AGENTIC -->
 <!-- BEGIN_GENERATED_DEVOPS -->
 <!-- END_GENERATED_DEVOPS -->
 """

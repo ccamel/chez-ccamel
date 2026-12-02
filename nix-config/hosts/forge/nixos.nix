@@ -1,5 +1,6 @@
 {
   inputs,
+  agenticArgs,
   kdbx,
   pkgs,
   ...
@@ -65,7 +66,7 @@
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
-    extraSpecialArgs = { inherit inputs kdbx; };
+    extraSpecialArgs = { inherit inputs kdbx agenticArgs; };
     sharedModules = [ inputs.sops-nix.homeManagerModules.sops ];
     users.chris = {
       imports = [ ./home.nix ];

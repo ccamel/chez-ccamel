@@ -22,7 +22,7 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent.parent
 MARKER = "# managed by update-resource"
-OMP_NPM_EXTENSIONS_FILE = Path("nix-config/toolboxes/omp-npm-extensions.json")
+OMP_NPM_EXTENSIONS_FILE = Path("nix-config/agentic/omp-npm-extensions.json")
 SYSTEMS = ("x86_64-linux", "aarch64-darwin")
 
 # Some Nix-managed corporate CA stores predate OpenSSL's strict extension checks;
@@ -453,7 +453,7 @@ def npm_extension_build_expression(resource: NpmExtensionResource) -> str:
         "let "
         "flake = builtins.getFlake (toString ./nix-config); "
         "pkgs = import flake.inputs.nixpkgs { system = builtins.currentSystem; }; "
-        "extensions = builtins.fromJSON (builtins.readFile ./nix-config/toolboxes/omp-npm-extensions.json); "
+        "extensions = builtins.fromJSON (builtins.readFile ./nix-config/agentic/omp-npm-extensions.json); "
         f"extension = builtins.head (builtins.filter (extension: extension.pname == {json.dumps(resource.pname)}) extensions); "
         "in (pkgs.callPackage ./nix-config/packages/mk-omp-npm-extension.nix { }) (builtins.removeAttrs extension [ \"documentation\" ])"
     )

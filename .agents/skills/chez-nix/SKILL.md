@@ -17,8 +17,9 @@ managed resource updates are outside its scope.
 
 The repository supports `x86_64-linux` (`forge`) and `aarch64-darwin`
 (`tinymac`). Keep host-only behavior in `nix-config/hosts/<host>/`, shared user
-configuration under `nix-config/home/`, and development-shell composition under
-`nix-config/toolboxes/`.
+configuration under `nix-config/home/`, agentic descriptors and integration
+configuration under `nix-config/agentic/`, and development-shell composition
+under `nix-config/toolboxes/`.
 
 ## Before editing
 

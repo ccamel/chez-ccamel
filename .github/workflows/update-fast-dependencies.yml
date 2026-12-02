@@ -51,7 +51,7 @@ jobs:
           add-paths: |
             README.md
             nix-config/packages/
-            nix-config/toolboxes/omp-npm-extensions.json
+            nix-config/agentic/omp-npm-extensions.json
           commit-message: ":arrow_up: Update fast dependencies"
           title: ":arrow_up: Update fast dependencies"
           body: |

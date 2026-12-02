@@ -113,6 +113,7 @@
         specialArgs = {
           inherit inputs;
           inherit (toolboxArgsFor "x86_64-linux") kdbx;
+          agenticArgs = toolboxArgsFor "x86_64-linux";
         };
         modules = [
           inputs.nixos-wsl.nixosModules.default
@@ -126,6 +127,7 @@
         specialArgs = {
           inherit inputs;
           inherit (toolboxArgsFor "aarch64-darwin") kdbx;
+          agenticArgs = toolboxArgsFor "aarch64-darwin";
         };
         modules = [
           inputs.home-manager.darwinModules.home-manager
@@ -150,90 +152,18 @@
         let
           toolboxArgs = toolboxArgsFor system;
           inherit (toolboxArgs) pkgs;
-          inherit (toolboxArgs)
-            herdrAnnotate
-            herdrBar
-            herdrRadar
-            herdrShellProgress
-            herdrRemote
-            ;
           devopsToolbox = import ./toolboxes/devops.nix;
-          agenticToolbox = import ./toolboxes/agentic.nix;
           devopsPackages = map (descriptor: descriptor.package toolboxArgs) devopsToolbox;
-          agenticPackages = map (descriptor: descriptor.package toolboxArgs) agenticToolbox;
-          ompConfig = (pkgs.formats.yaml { }).generate "omp-config.yml" (
-            import ./toolboxes/omp.nix { inherit pkgs; }
-          );
-          herdrShellHook = ''
-            configHome="''${XDG_CONFIG_HOME:-$HOME/.config}"
-            dataHome="''${XDG_DATA_HOME:-$HOME/.local/share}"
-            ${pkgs.coreutils}/bin/install -Dm600 ${./toolboxes/herdr/config.toml} "$configHome/herdr/config.toml"
-            ${pkgs.coreutils}/bin/install -Dm600 ${./toolboxes/herdr/herdr-plugin.toml} "$dataHome/herdr/plugins/shepherdr/herdr-plugin.toml"
-            ${pkgs.coreutils}/bin/rm -rf "$dataHome/herdr/plugins/annotate"
-            ${pkgs.coreutils}/bin/mkdir -p "$dataHome/herdr/plugins"
-            ${pkgs.coreutils}/bin/cp -R ${herdrAnnotate} "$dataHome/herdr/plugins/annotate"
-            ${pkgs.coreutils}/bin/chmod -R u+w "$dataHome/herdr/plugins/annotate"
-            herdr plugin link "$dataHome/herdr/plugins/annotate" --enabled >/dev/null
-            herdr plugin link "$dataHome/herdr/plugins/shepherdr" --enabled >/dev/null
-            ${pkgs.coreutils}/bin/rm -rf "$configHome/herdr/plugins/github/herdr.push"
-            ${pkgs.coreutils}/bin/rm -rf "$configHome/herdr/plugins/github/herdr-remote.relay"
-            ${pkgs.coreutils}/bin/rm -rf "$dataHome/herdr/plugins/herdr-push"
-            ${pkgs.coreutils}/bin/rm -rf "$dataHome/herdr/plugins/herdr-remote"
-            ${pkgs.coreutils}/bin/cp -R ${herdrRemote} "$dataHome/herdr/plugins/herdr-remote"
-            ${pkgs.coreutils}/bin/chmod -R u+w "$dataHome/herdr/plugins/herdr-remote"
-            herdr plugin link "$dataHome/herdr/plugins/herdr-remote" --enabled >/dev/null
-            ${pkgs.coreutils}/bin/rm -rf "$dataHome/herdr/plugins/herdr-radar"
-            ${pkgs.coreutils}/bin/cp -R ${herdrRadar} "$dataHome/herdr/plugins/herdr-radar"
-            ${pkgs.coreutils}/bin/chmod -R u+w "$dataHome/herdr/plugins/herdr-radar"
-            herdr plugin link "$dataHome/herdr/plugins/herdr-radar" --enabled >/dev/null
-            herdr plugin action invoke configure --plugin hhdebb.herdr-radar >/dev/null 2>&1 || true
-            herdr plugin action invoke state-start --plugin hhdebb.herdr-radar >/dev/null 2>&1 || true
-            ${pkgs.coreutils}/bin/rm -rf "$dataHome/herdr/plugins/herdr-bar"
-            ${pkgs.coreutils}/bin/cp -R ${herdrBar} "$dataHome/herdr/plugins/herdr-bar"
-            ${pkgs.coreutils}/bin/chmod -R u+w "$dataHome/herdr/plugins/herdr-bar"
-            herdr plugin link "$dataHome/herdr/plugins/herdr-bar" --enabled >/dev/null
-            herdr plugin action invoke start-titles --plugin herdr-bar >/dev/null 2>&1 || true
-            ${pkgs.coreutils}/bin/rm -rf "$dataHome/herdr/plugins/herdr-shell-progress"
-            ${pkgs.coreutils}/bin/cp -R ${herdrShellProgress} "$dataHome/herdr/plugins/herdr-shell-progress"
-            ${pkgs.coreutils}/bin/chmod -R u+w "$dataHome/herdr/plugins/herdr-shell-progress"
-            herdr plugin link "$dataHome/herdr/plugins/herdr-shell-progress" --enabled >/dev/null
-            herdr server reload-config >/dev/null 2>&1 || true
-          '';
-          ompShellHook = ''
-            ${pkgs.coreutils}/bin/mkdir -p "$HOME/.omp/agent/extensions"
-            ${pkgs.coreutils}/bin/install -m 600 ${ompConfig} "$HOME/.omp/agent/config.yml"
-            herdr integration install omp >/dev/null
-          '';
-          herdrRestartIfStaleHook = ''
-            case "$(herdr status 2>/dev/null)" in
-              *"restart_needed: yes"*)
-                herdr server stop >/dev/null 2>&1 || true
-                ;;
-            esac
-          '';
-          agenticShellHook = ''
-            ${herdrShellHook}
-            ${ompShellHook}
-            ${herdrRestartIfStaleHook}
-          '';
-          mkToolbox =
-            name: prompt: packages: shellHook:
-            pkgs.mkShell {
-              inherit packages;
-              shellHook = ''
-                export SHELL="${pkgs.zsh}/bin/zsh"
-                export TOOLBOX_NAME="${name}"
-                export TOOLBOX_PROMPT="${prompt}"
-                ${shellHook}
-              '';
-            };
         in
         {
-          devops = mkToolbox "devops" "🛠️" devopsPackages "";
-          agentic = mkToolbox "agentic" "🤖" agenticPackages agenticShellHook;
-          agentic-devops = mkToolbox "agentic-devops" "🤖 🛠️" (
-            agenticPackages ++ devopsPackages
-          ) agenticShellHook;
+          devops = pkgs.mkShell {
+            packages = devopsPackages;
+            shellHook = ''
+              export SHELL="${pkgs.zsh}/bin/zsh"
+              export TOOLBOX_NAME="devops"
+              export TOOLBOX_PROMPT="🛠️"
+            '';
+          };
         }
       );
 

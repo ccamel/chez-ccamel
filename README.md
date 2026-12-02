@@ -22,9 +22,63 @@ If it's not here, it doesn't exist.
 
 ## What's inside
 
-This repository is the environment I use every day. Everything is managed declaratively with [Nix][powered-by-nix-link], versioned, reproducible, and shared across my machines.
+This is where I build: a terminal, a small herd of agents, and the tools we work with. My environment is declarative, reproducible, and at home on both my machines.
 
-It intentionally stays small. Only the tools that shape my workflow belong here.
+<!-- BEGIN_GENERATED_AGENTIC -->
+The pieces that make it mine:
+
+### Harnesses
+
+The control plane for agent sessions, tool access, configuration, and observable work.
+
+| Component | Role |
+| --- | --- |
+| [agtx v1.0.6](https://github.com/fynnfluegge/agtx) | Terminal-native development environment for coding agents. |
+| [HerdR v0.9.5](https://github.com/ogulcancelik/herdr) | Terminal-native multiplexer for AI coding agents. |
+| [OMP v19.4.0](https://github.com/can1357/oh-my-pi) | Terminal-first AI coding agent. |
+
+### Coding agents
+
+The interchangeable specialist CLIs run within the wider workflow.
+
+| Component | Role |
+| --- | --- |
+| [Antigravity CLI v1.5.13](https://antigravity.google/product/antigravity-cli) | Google's terminal-native agentic coding CLI. |
+| [Claude Code v2.1.140](https://docs.anthropic.com/en/docs/claude-code/overview) | Anthropic's agentic coding CLI. |
+| [Codex v0.172.0](https://openai.com/codex/) | OpenAI coding agent. |
+| [GitHub Copilot CLI v1.0.114](https://github.com/github/copilot-cli) | GitHub Copilot coding agent. |
+
+### Extensions and integrations
+
+The integrations that make my harnesses feel at home.
+
+| Component | Role |
+| --- | --- |
+| [HerdR Annotate v0.14.0-unstable-2026-11-30](https://github.com/plannotator/herdr-annotate) | Annotate terminal selections and copy them as agent context. |
+| [HerdR Bar v0.14.0](https://github.com/jeffarese/herdr-bar) | Cmd+K command bar, agent icons, fuzzy search, and automatic tab titles for HerdR. |
+| [HerdR Radar v1.5.2](https://github.com/hhdebb/herdr-radar) | Vendor logos, agent status, and workspace grouping in the HerdR sidebar. |
+| [HerdR Remote v0.8.1](https://github.com/dcolinmorgan/herdr-remote) | Monitor and approve HerdR agents from a phone, menu bar, or Telegram. |
+| [HerdR Shell Progress v0.5.2](https://github.com/bayoudhi/herdr-shell-progress) | Show live progress for slow shell commands in the HerdR sidebar. |
+| [OMP Undo/Redo v1.8.1](https://github.com/Baylar55/omp-undo-redo) | Session-navigation history controls for OMP. |
+| [Pi Markdown Export v0.1.1](https://github.com/wassname/pi-md-export) | Export Pi sessions to Markdown files or the system clipboard. |
+| [Ponytail v5.3.3](https://github.com/DietrichGebert/ponytail) | Opinionated minimalism modes and skills for OMP. |
+| [shepherdr v0.1.0-unstable-2026-07-24](https://github.com/afogel/shepherdr) | Herdr plugin for auditable delegated coding agents. |
+| [System Prompt Switch v0.14.3](https://github.com/plantaeart/system-prompt-switch) | Session-scoped system prompt selection for OMP. |
+
+### Operating tools
+
+Tools for coordination, context, inspection, and efficient terminal output.
+
+| Component | Role |
+| --- | --- |
+| [APM v0.30.0](https://github.com/microsoft/apm) | Dependency manager for AI agent configuration. |
+| [Herd](https://gist.github.com/ccamel/46a021372c326f31fdb3b5a55b238214) | Coordinate multiple AI coding agents. |
+| [Hugging Face CLI v2.4.0](https://huggingface.co/docs/huggingface_hub/guides/cli) | Manage Hugging Face Hub models, datasets, Spaces, authentication, and downloads. |
+| [Livediff v3.4.0](https://github.com/SoCkEt7/Livediff) | Watch file diffs live in the terminal. |
+| [Ollama v0.40.18](https://ollama.com/) | Run local large language models. |
+| [QMD v2.9.0](https://github.com/tobi/qmd) | On-device search engine for markdown notes, meeting transcripts, and knowledge bases. |
+| [rtk v1.2.1](https://github.com/rtk-ai/rtk) | Command-output optimizer. |
+<!-- END_GENERATED_AGENTIC -->
 
 ### Core
 
@@ -116,73 +170,9 @@ The curated plugins behind my opinionated [Neovim](https://neovim.io/) setup, bu
 | which-key.nvim | main | `3aab214` |
 <!-- END_GENERATED_NEOVIM_PLUGINS -->
 
-### Agentic development
-
-```console
-~ > toolbox agentic
-~ via ❄️ 🤖
->
-```
-
-<!-- BEGIN_GENERATED_AGENTIC -->
-My terminal-native playground for building software alongside a small herd of AI agents.
-
-#### Harnesses
-
-The control plane for agent sessions, tool access, configuration, and observable work.
-
-| Component | Role |
-| --- | --- |
-| [agtx v1.0.6](https://github.com/fynnfluegge/agtx) | Terminal-native development environment for coding agents. |
-| [HerdR v0.9.5](https://github.com/ogulcancelik/herdr) | Terminal-native multiplexer for AI coding agents. |
-| [OMP v19.4.0](https://github.com/can1357/oh-my-pi) | Terminal-first AI coding agent. |
-
-#### Coding agents
-
-The interchangeable specialist CLIs run within the wider workflow.
-
-| Component | Role |
-| --- | --- |
-| [Antigravity CLI v1.5.13](https://antigravity.google/product/antigravity-cli) | Google's terminal-native agentic coding CLI. |
-| [Claude Code v2.1.140](https://docs.anthropic.com/en/docs/claude-code/overview) | Anthropic's agentic coding CLI. |
-| [Codex v0.172.0](https://openai.com/codex/) | OpenAI coding agent. |
-| [GitHub Copilot CLI v1.0.114](https://github.com/github/copilot-cli) | GitHub Copilot coding agent. |
-
-#### Extensions and integrations
-
-Harness capabilities installed declaratively with the toolbox.
-
-| Component | Role |
-| --- | --- |
-| [HerdR Annotate v0.14.0-unstable-2026-11-30](https://github.com/plannotator/herdr-annotate) | Annotate terminal selections and copy them as agent context. |
-| [HerdR Bar v0.14.0](https://github.com/jeffarese/herdr-bar) | Cmd+K command bar, agent icons, fuzzy search, and automatic tab titles for HerdR. |
-| [HerdR Radar v1.5.2](https://github.com/hhdebb/herdr-radar) | Vendor logos, agent status, and workspace grouping in the HerdR sidebar. |
-| [HerdR Remote v0.8.1](https://github.com/dcolinmorgan/herdr-remote) | Monitor and approve HerdR agents from a phone, menu bar, or Telegram. |
-| [HerdR Shell Progress v0.5.2](https://github.com/bayoudhi/herdr-shell-progress) | Show live progress for slow shell commands in the HerdR sidebar. |
-| [OMP Undo/Redo v1.8.1](https://github.com/Baylar55/omp-undo-redo) | Session-navigation history controls for OMP. |
-| [Pi Markdown Export v0.1.1](https://github.com/wassname/pi-md-export) | Export Pi sessions to Markdown files or the system clipboard. |
-| [Ponytail v5.3.3](https://github.com/DietrichGebert/ponytail) | Opinionated minimalism modes and skills for OMP. |
-| [shepherdr v0.1.0-unstable-2026-07-24](https://github.com/afogel/shepherdr) | Herdr plugin for auditable delegated coding agents. |
-| [System Prompt Switch v0.14.3](https://github.com/plantaeart/system-prompt-switch) | Session-scoped system prompt selection for OMP. |
-
-#### Operating tools
-
-Tools for coordination, context, inspection, and efficient terminal output.
-
-| Component | Role |
-| --- | --- |
-| [APM v0.30.0](https://github.com/microsoft/apm) | Dependency manager for AI agent configuration. |
-| [Herd](https://gist.github.com/ccamel/46a021372c326f31fdb3b5a55b238214) | Coordinate multiple AI coding agents. |
-| [Hugging Face CLI v2.4.0](https://huggingface.co/docs/huggingface_hub/guides/cli) | Manage Hugging Face Hub models, datasets, Spaces, authentication, and downloads. |
-| [Livediff v3.4.0](https://github.com/SoCkEt7/Livediff) | Watch file diffs live in the terminal. |
-| [Ollama v0.40.18](https://ollama.com/) | Run local large language models. |
-| [QMD v2.9.0](https://github.com/tobi/qmd) | On-device search engine for markdown notes, meeting transcripts, and knowledge bases. |
-| [rtk v1.2.1](https://github.com/rtk-ai/rtk) | Command-output optimizer. |
-<!-- END_GENERATED_AGENTIC -->
-
 ### DevOps
 
-Infrastructure and platform engineering.
+For infrastructure and platform work, I keep a separate DevOps toolbox.
 
 ```console
 ~ > toolbox devops

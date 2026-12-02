@@ -1,5 +1,6 @@
 {
   inputs,
+  agenticArgs,
   kdbx,
   pkgs,
   ...
@@ -46,7 +47,7 @@
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
-    extraSpecialArgs = { inherit inputs kdbx; };
+    extraSpecialArgs = { inherit inputs kdbx agenticArgs; };
     backupFileExtension = "hm-pre-nix";
     sharedModules = [ inputs.sops-nix.homeManagerModules.sops ];
     users.chris = {
