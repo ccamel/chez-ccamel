@@ -127,6 +127,13 @@ class UpdateResourceTest(unittest.TestCase):
             with self.assertRaisesRegex(UPDATER.UpdateError, "exactly one source hash"):
                 UPDATER.fake_build_hash(Path("package.nix"), "")
 
+    def test_fake_source_build_converts_builtin_fetch_hash_to_sri(self) -> None:
+        base32 = "0nd91bcmqa0blirydrmpl63jxjzad1qbm32ndyx0j6h12mylc86k"
+        sri = "sha256-0yBGfRUBGgm6b1aMunBo6ssuh6G35uZzpAsoXNkKqVk="
+        mismatch = SimpleNamespace(returncode=1, stdout="", stderr=f"hash mismatch\n  got: sha256:{base32}\n")
+        with patch.object(UPDATER.subprocess, "run", side_effect=(mismatch, SimpleNamespace(stdout=sri + "\n"))):
+            self.assertEqual(UPDATER.fake_build_hash(Path("package.nix"), marked(("hash", "lib.fakeHash"))), sri)
+
     def test_targeted_build_resolves_omp_locally(self) -> None:
         expression = UPDATER.build_expression(Path("package.nix"))
         self.assertIn("omp = pkgs.callPackage ./nix-config/packages/omp.nix { };", expression)

@@ -1,5 +1,4 @@
 {
-  fetchFromGitHub,
   lib,
   rustPlatform,
 }:
@@ -8,14 +7,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # managed by update-resource
   version = "0.14.0";
 
-  src = fetchFromGitHub {
-    owner = "jeffarese";
-    repo = "herdr-bar";
-    # managed by update-resource
-    rev = "d642f7964231b86e82e1ac7f3a390fd5baa03e98";
-    # managed by update-resource
-    hash = "sha256-7ybX/DwOZkI7yr0U6fszlerx5/96mGO9DtLXoA4DuHs=";
-  };
+  # Cargo.lock is read during evaluation, including on the other host platform.
+  src =
+    let
+      # managed by update-resource
+      rev = "d642f7964231b86e82e1ac7f3a390fd5baa03e98";
+      # managed by update-resource
+      hash = "sha256-7ybX/DwOZkI7yr0U6fszlerx5/96mGO9DtLXoA4DuHs=";
+    in
+    builtins.fetchTarball {
+      url = "https://github.com/jeffarese/herdr-bar/archive/${rev}.tar.gz";
+      sha256 = hash;
+    };
 
   cargoLock.lockFile = "${finalAttrs.src}/Cargo.lock";
 
