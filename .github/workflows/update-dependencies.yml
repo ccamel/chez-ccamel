@@ -68,7 +68,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           nix shell --inputs-from ./nix-config nixpkgs#just -c just update-resource \
-            rtk livediff qmd
+            rtk livediff qmd hostkeep kdbx apm
 
       - name: Refresh Neovim resolver lock
         run: nix shell --inputs-from ./nix-config nixpkgs#just -c just update-neovim
@@ -99,6 +99,9 @@ jobs:
             nix-config/packages/rtk.nix
             nix-config/packages/livediff.nix
             nix-config/packages/qmd.nix
+            nix-config/packages/hostkeep.nix
+            nix-config/packages/kdbx.nix
+            nix-config/packages/apm.nix
           commit-message: ":arrow_up: Update weekly dependencies"
           title: ":arrow_up: Update weekly dependencies"
           body: |

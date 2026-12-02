@@ -51,6 +51,38 @@ class UpdateResourceTest(unittest.TestCase):
             with self.assertRaisesRegex(UPDATER.UpdateError, "missing assets"):
                 UPDATER.release_update(resource)
 
+    def test_release_updates_hostkeep_and_kdbx_packages(self) -> None:
+        cases = (
+            ("hostkeep", "v1.2.3", "1.2.3", "hostkeep-x86_64-unknown-linux-musl.tar.xz", "hostkeep-aarch64-apple-darwin.tar.xz"),
+            ("kdbx", "1.2.3", "1.2.3", "kdbx-1.2.3-x86_64-unknown-linux-musl.tar.gz", "kdbx-1.2.3-aarch64-apple-darwin.tar.gz"),
+        )
+        for name, tag, version, linux_asset, darwin_asset in cases:
+            with self.subTest(resource=name), tempfile.TemporaryDirectory() as temporary_directory:
+                resource = UPDATER.RESOURCES[name]
+                root = Path(temporary_directory)
+                package = root / resource.file
+                package.parent.mkdir(parents=True)
+                package.write_text((UPDATER.ROOT / resource.file).read_text())
+                manifest = root / UPDATER.OMP_NPM_EXTENSIONS_FILE
+                manifest.parent.mkdir(parents=True)
+                manifest.write_text((UPDATER.ROOT / UPDATER.OMP_NPM_EXTENSIONS_FILE).read_text())
+                with patch.object(UPDATER, "ROOT", root), patch.object(UPDATER, "latest_release", return_value=(tag, {linux_asset, darwin_asset})), patch.object(UPDATER, "prefetch_hash", side_effect=("sha256-linux", "sha256-darwin")) as prefetch, patch.object(UPDATER, "run_post_update_checks", return_value=0):
+                    self.assertEqual(UPDATER.update_resource(name), 0)
+                self.assertEqual(
+                    [call.args[0] for call in prefetch.call_args_list],
+                    [f"https://github.com/{resource.repository}/releases/download/{tag}/{asset}" for asset in (linux_asset, darwin_asset)],
+                )
+                contents = package.read_text()
+                self.assertIn(f'version = "{version}";', contents)
+                self.assertIn('hash = "sha256-linux";', contents)
+                self.assertIn('hash = "sha256-darwin";', contents)
+
+    def test_release_rejects_empty_or_unexpected_tag_prefix(self) -> None:
+        for name, tag in (("rtk", "1.2.3"), ("rtk", "v"), ("kdbx", "")):
+            with self.subTest(resource=name, tag=tag), patch.object(UPDATER, "latest_release", return_value=(tag, set())):
+                with self.assertRaisesRegex(UPDATER.UpdateError, "invalid tag"):
+                    UPDATER.release_update(UPDATER.RESOURCES[name])
+
     def test_fetchurl_collection_rejects_missing_prefetch_hash(self) -> None:
         resource = UPDATER.FetchUrlResource("https://example.invalid/source", Path("package.nix"))
         with patch.object(UPDATER, "prefetch_hash", return_value=HASH):

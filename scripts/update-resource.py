@@ -40,6 +40,7 @@ class GitHubReleaseResource:
     repository: str
     file: Path
     assets: tuple[tuple[str, str], ...]
+    tag_prefix: str = "v"
 
 
 @dataclass(frozen=True)
@@ -89,6 +90,23 @@ RESOURCES: Mapping[str, Resource] = MappingProxyType(
                 ("x86_64-linux", "rtk-x86_64-unknown-linux-musl.tar.gz"),
                 ("aarch64-darwin", "rtk-aarch64-apple-darwin.tar.gz"),
             ),
+        ),
+        "hostkeep": GitHubReleaseResource(
+            repository="volodymyr-malishevskyi/hostkeep",
+            file=Path("nix-config/packages/hostkeep.nix"),
+            assets=(
+                ("x86_64-linux", "hostkeep-x86_64-unknown-linux-musl.tar.xz"),
+                ("aarch64-darwin", "hostkeep-aarch64-apple-darwin.tar.xz"),
+            ),
+        ),
+        "kdbx": GitHubReleaseResource(
+            repository="daxartio/kdbx",
+            file=Path("nix-config/packages/kdbx.nix"),
+            assets=(
+                ("x86_64-linux", "kdbx-{version}-x86_64-unknown-linux-musl.tar.gz"),
+                ("aarch64-darwin", "kdbx-{version}-aarch64-apple-darwin.tar.gz"),
+            ),
+            tag_prefix="",
         ),
         "apm": GitHubReleaseResource(
             repository="microsoft/apm",
@@ -313,9 +331,9 @@ def prefetch_hash(url: str) -> str:
 
 def release_update(resource: GitHubReleaseResource) -> ResourceUpdate:
     tag, available_assets = latest_release(resource.repository)
-    if not tag.startswith("v") or len(tag) == 1:
+    if not tag.startswith(resource.tag_prefix) or len(tag) == len(resource.tag_prefix):
         raise UpdateError(f"latest release for {resource.repository} has an invalid tag: {tag!r}")
-    version = tag.removeprefix("v")
+    version = tag.removeprefix(resource.tag_prefix)
     assets = tuple((system, asset.format(version=version)) for system, asset in resource.assets)
     if tuple(system for system, _ in assets) != SYSTEMS:
         raise UpdateError(f"{resource.repository} has unsupported asset system ordering")

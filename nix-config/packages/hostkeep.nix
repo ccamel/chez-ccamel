@@ -4,16 +4,19 @@
   stdenvNoCC,
 }:
 let
+  # managed by update-resource
   version = "0.2.1";
   source =
     {
       x86_64-linux = {
         url = "https://github.com/volodymyr-malishevskyi/hostkeep/releases/download/v${version}/hostkeep-x86_64-unknown-linux-musl.tar.xz";
-        sha256 = "d7120e27bd43d50d03b3fab34047a62c4321a08abf04827855406eeebb8053f0";
+        # managed by update-resource
+        hash = "sha256-1xIOJ71D1Q0Ds/qzQEemLEMhoIq/BIJ4VUBu7ruAU/A=";
       };
       aarch64-darwin = {
         url = "https://github.com/volodymyr-malishevskyi/hostkeep/releases/download/v${version}/hostkeep-aarch64-apple-darwin.tar.xz";
-        sha256 = "4a343bf5d3e1b59f48b0bb4e4cc8c614669d4702a50d4bd97e2e4139bd630a94";
+        # managed by update-resource
+        hash = "sha256-SjQ79dPhtZ9IsLtOTMjGFGadRwKlDUvZfi5BOb1jCpQ=";
       };
     }
     .${stdenvNoCC.hostPlatform.system}

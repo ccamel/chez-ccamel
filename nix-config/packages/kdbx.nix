@@ -4,16 +4,19 @@
   stdenvNoCC,
 }:
 let
+  # managed by update-resource
   version = "0.13.0";
   source =
     {
       x86_64-linux = {
         url = "https://github.com/daxartio/kdbx/releases/download/${version}/kdbx-${version}-x86_64-unknown-linux-musl.tar.gz";
+        # managed by update-resource
         hash = "sha256-dbcMNdUEMp2K+DjsUUjlFNuAcnC7vQ/pfa2jNmHu2LQ=";
         directory = "kdbx-${version}-x86_64-unknown-linux-musl";
       };
       aarch64-darwin = {
         url = "https://github.com/daxartio/kdbx/releases/download/${version}/kdbx-${version}-aarch64-apple-darwin.tar.gz";
+        # managed by update-resource
         hash = "sha256-MDeoVaxF1o13XE067yDUliXMW5x8ksZbWyrYGecpZkY=";
         directory = "kdbx-${version}-aarch64-apple-darwin";
       };
