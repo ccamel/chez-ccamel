@@ -119,6 +119,16 @@
     };
   }
   {
+    package = { agentTop, ... }: agentTop;
+    readmeGroup = "Operating tools";
+    documentation = {
+      name = "agent-top";
+      description = "Terminal dashboard for local coding agents.";
+      url = "https://agenttop.dev/";
+      visibility = "public";
+    };
+  }
+  {
     package = { ollama, ... }: ollama;
     readmeGroup = "Operating tools";
     documentation = {

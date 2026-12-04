@@ -124,6 +124,14 @@ RESOURCES: Mapping[str, Resource] = MappingProxyType(
                 ("aarch64-darwin", "agtx-v{version}-aarch64-darwin.tar.gz"),
             ),
         ),
+        "agent-top": GitHubReleaseResource(
+            repository="kannandreams/agent-top",
+            file=Path("nix-config/packages/agent-top.nix"),
+            assets=(
+                ("x86_64-linux", "agent-top-v{version}-x86_64-unknown-linux-gnu.tar.gz"),
+                ("aarch64-darwin", "agent-top-v{version}-aarch64-apple-darwin.tar.gz"),
+            ),
+        ),
         "omp": GitHubReleaseResource(
             repository="can1357/oh-my-pi",
             file=Path("nix-config/packages/omp.nix"),

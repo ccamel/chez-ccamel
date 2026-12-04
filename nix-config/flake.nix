@@ -61,6 +61,7 @@
           };
           omp = pkgs.callPackage ./packages/omp.nix { };
           agtx = pkgs.callPackage ./packages/agtx.nix { };
+          agentTop = pkgs.callPackage ./packages/agent-top.nix { };
           qmd = pkgs.callPackage ./packages/qmd.nix {
             upstreamQmd = inputs.qmd.packages.${system}.qmd;
             src = inputs.qmd;
@@ -100,6 +101,7 @@
             lig
             apm
             agtx
+            agentTop
             ;
           inherit (codexPkgs) codex ollama witr;
           antigravityCli = codexPkgs.antigravity-cli;

@@ -71,6 +71,7 @@ Tools for coordination, context, inspection, and efficient terminal output.
 
 | Component | Role |
 | --- | --- |
+| [agent-top v0.32.1](https://agenttop.dev/) | Terminal dashboard for local coding agents. |
 | [APM v0.30.0](https://github.com/microsoft/apm) | Dependency manager for AI agent configuration. |
 | [Herd](https://gist.github.com/ccamel/46a021372c326f31fdb3b5a55b238214) | Coordinate multiple AI coding agents. |
 | [Hugging Face CLI v2.4.0](https://huggingface.co/docs/huggingface_hub/guides/cli) | Manage Hugging Face Hub models, datasets, Spaces, authentication, and downloads. |
