@@ -1,6 +1,8 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
   programs.zsh = {
+    # Keep the pre-26.05 location while home.stateVersion stays at 25.11.
+    dotDir = config.home.homeDirectory;
     enable = true;
     plugins = [
       {
