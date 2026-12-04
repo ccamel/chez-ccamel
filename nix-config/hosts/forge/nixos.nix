@@ -56,6 +56,8 @@
   users.users.chris = {
     isNormalUser = true;
     home = "/home/chris";
+    # Real UID of the account; NixOS-WSL defaults to 1000 and Home Manager checks it.
+    uid = 1001;
     shell = pkgs.zsh;
     extraGroups = [
       "wheel"

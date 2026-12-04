@@ -6,7 +6,7 @@
 }:
 let
   sshAgentSocket =
-    if pkgs.stdenv.isDarwin then
+    if pkgs.stdenv.hostPlatform.isDarwin then
       "$(${lib.getExe pkgs.getconf} DARWIN_USER_TEMP_DIR)/${config.services.ssh-agent.socket}"
     else
       "$XDG_RUNTIME_DIR/${config.services.ssh-agent.socket}";
