@@ -17,18 +17,3 @@ take() {
 
 bindkey '^[[1;5D' backward-word
 bindkey '^[[1;5C' forward-word
-
-toolbox() {
-  if (( $# != 1 )) || [[ $1 != devops ]]; then
-    print -u2 "usage: toolbox devops"
-    return 2
-  fi
-
-  if [[ ${TOOLBOX_NAME-} == devops ]]; then
-    return
-  fi
-
-  nix develop \
-    "$CHEZ_CCAMEL_ROOT/nix-config#devops" \
-    --command zsh
-}

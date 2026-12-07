@@ -49,6 +49,17 @@ class UpdateResourceTest(unittest.TestCase):
         with patch.object(UPDATER, "latest_release", return_value=("v1.2.3", {"linux-1.2.3"})), self.assertRaisesRegex(UPDATER.UpdateError, "missing assets"):
             UPDATER.release_update(resource)
 
+    def test_release_updates_arm_linux_hashes_in_package_order(self) -> None:
+        for name, arm_asset in (("omp", "omp-linux-arm64"), ("herdr", "herdr-linux-aarch64")):
+            with self.subTest(resource=name):
+                resource = UPDATER.RESOURCES[name]
+                assets = [asset for _, asset in resource.assets]
+                with patch.object(UPDATER, "latest_release", return_value=("v1.2.3", set(assets))), patch.object(UPDATER, "prefetch_hash", side_effect=assets):
+                    update = UPDATER.release_update(resource)
+                rendered = UPDATER.apply_update(resource, update)
+                arm_block = rendered.split("aarch64-linux = {", 1)[1].split("};", 1)[0]
+                self.assertIn(f'hash = "{arm_asset}";', arm_block)
+
     def test_release_updates_hostkeep_and_kdbx_packages(self) -> None:
         cases = (
             ("hostkeep", "v1.2.3", "1.2.3", "hostkeep-x86_64-unknown-linux-musl.tar.xz", "hostkeep-aarch64-apple-darwin.tar.xz"),

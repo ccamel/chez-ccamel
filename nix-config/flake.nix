@@ -137,6 +137,12 @@
         ];
       };
 
+      packages.aarch64-linux.browser =
+        let
+          pkgs = nixpkgs.legacyPackages.aarch64-linux;
+        in
+        pkgs.callPackage ./browser { };
+
       formatter = forEachSystem (system: nixpkgs.legacyPackages.${system}.nixfmt-rfc-style);
       lib.readmeDocumentation = forEachSystem (
         system:

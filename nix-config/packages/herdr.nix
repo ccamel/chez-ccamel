@@ -18,9 +18,14 @@ let
         # managed by update-resource
         hash = "sha256-+3fCIyoFqANUITgsiUOS9BdOTjihjkivPdApAVfDp+I=";
       };
+      aarch64-linux = {
+        url = "https://github.com/ogulcancelik/herdr/releases/download/v${version}/herdr-linux-aarch64";
+        # managed by update-resource
+        hash = "sha256-F9dTby2lCFlSNoDvJ53/ysjkojX05G/o2mwuxEFBiXw=";
+      };
     }
     .${stdenvNoCC.hostPlatform.system}
-      or (throw "herdr is only supported on x86_64-linux and aarch64-darwin");
+      or (throw "herdr is unsupported on ${stdenvNoCC.hostPlatform.system}");
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "herdr";
@@ -44,6 +49,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     platforms = [
       "x86_64-linux"
       "aarch64-darwin"
+      "aarch64-linux"
     ];
     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
   };
