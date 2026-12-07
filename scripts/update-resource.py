@@ -138,6 +138,7 @@ RESOURCES: Mapping[str, Resource] = MappingProxyType(
             assets=(
                 ("x86_64-linux", "omp-linux-x64"),
                 ("aarch64-darwin", "omp-darwin-arm64"),
+                ("aarch64-linux", "omp-linux-arm64"),
             ),
         ),
         "herdr": GitHubReleaseResource(
@@ -146,6 +147,7 @@ RESOURCES: Mapping[str, Resource] = MappingProxyType(
             assets=(
                 ("x86_64-linux", "herdr-linux-x86_64"),
                 ("aarch64-darwin", "herdr-macos-aarch64"),
+                ("aarch64-linux", "herdr-linux-aarch64"),
             ),
         ),
         "herd": FetchUrlResource(
@@ -343,7 +345,7 @@ def release_update(resource: GitHubReleaseResource) -> ResourceUpdate:
         raise UpdateError(f"latest release for {resource.repository} has an invalid tag: {tag!r}")
     version = tag.removeprefix(resource.tag_prefix)
     assets = tuple((system, asset.format(version=version)) for system, asset in resource.assets)
-    if tuple(system for system, _ in assets) != SYSTEMS:
+    if tuple(system for system, _ in assets) not in (SYSTEMS, (*SYSTEMS, "aarch64-linux")):
         raise UpdateError(f"{resource.repository} has unsupported asset system ordering")
     missing_assets = [asset for _, asset in assets if asset not in available_assets]
     if missing_assets:

@@ -14,13 +14,7 @@
     enableCompletion = true;
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
-    shellAliases = {
-      cat = "bat --style=plain --paging=never";
-      ls = "eza --icons";
-      ll = "eza --icons -l";
-      la = "eza --icons -la";
-      lt = "eza --icons --tree";
-    };
+    shellAliases = import ./aliases.nix;
     history = {
       path = "$HOME/.zsh_history";
       size = 100000;
@@ -36,6 +30,21 @@
         export LIG_DISABLE=1
       fi
     '';
-    initContent = builtins.readFile ./config;
+    initContent = builtins.readFile ./config + ''
+      toolbox() {
+        if (( $# != 1 )) || [[ $1 != devops ]]; then
+          print -u2 "usage: toolbox devops"
+          return 2
+        fi
+
+        if [[ ''${TOOLBOX_NAME-} == devops ]]; then
+          return
+        fi
+
+        nix develop \
+          "$CHEZ_CCAMEL_ROOT/nix-config#devops" \
+          --command zsh
+      }
+    '';
   };
 }

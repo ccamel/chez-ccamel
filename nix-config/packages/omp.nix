@@ -20,9 +20,16 @@ let
         # managed by update-resource
         hash = "sha256-Z7LM53S9NTxNQCpuoXEMowUGA/7uxgwqxUrUU1FL6mI=";
       };
+      aarch64-linux = {
+        url = "https://github.com/can1357/oh-my-pi/releases/download/v${version}/omp-linux-arm64";
+        # managed by update-resource
+        hash = "sha256-Okqb5yL87EgxYnxTr6H8aasYy+jzqYsfOotRIkJd3sQ=";
+      };
     }
     .${stdenvNoCC.hostPlatform.system}
-      or (throw "omp is only supported on x86_64-linux and aarch64-darwin");
+      or (throw "omp is unsupported on ${stdenvNoCC.hostPlatform.system}");
+  linuxLoader =
+    if stdenvNoCC.hostPlatform.isAarch64 then "ld-linux-aarch64.so.1" else "ld-linux-x86-64.so.2";
 in
 stdenvNoCC.mkDerivation {
   pname = "omp";
@@ -46,7 +53,7 @@ stdenvNoCC.mkDerivation {
       ''
         runHook preInstall
         install -Dm755 "$src" "$out/libexec/omp"
-        makeWrapper "${glibc}/lib/ld-linux-x86-64.so.2" "$out/bin/omp" --argv0 omp --add-flags "$out/libexec/omp"
+        makeWrapper "${glibc}/lib/${linuxLoader}" "$out/bin/omp" --argv0 omp --add-flags "$out/libexec/omp"
         runHook postInstall
       ''
     else
@@ -64,6 +71,7 @@ stdenvNoCC.mkDerivation {
     platforms = [
       "x86_64-linux"
       "aarch64-darwin"
+      "aarch64-linux"
     ];
     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
   };

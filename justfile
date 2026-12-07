@@ -38,6 +38,18 @@ switch *args:
         *) echo "invalid host '$host'; expected forge or tinymac" >&2; exit 1 ;;
     esac
 
+# Build the workshop Pages artifact; emulates aarch64 temporarily (sudo) where needed.
+workshop-build $site_url="":
+    bash scripts/with-aarch64-emulation.sh bash scripts/build-workshop-pages.sh "$site_url"
+
+# Build and serve the workshop with the TryNix frontend on loopback.
+workshop-serve $port="4179": workshop-build
+    #!/usr/bin/env bash
+    set -euo pipefail
+    # Use the published static site; no local build of TryNix's emulator toolchain.
+    frontend=$(nix build --accept-flake-config --max-jobs 0 --no-link --print-out-paths 'github:fzakaria/trynix/4891a14f1ee9bb5e438be13158e9a75f5c223a5e#packages.x86_64-linux.site')
+    exec python3 scripts/serve-workshop-pages.py "$port" "$frontend"
+
 # Check formatting of tracked Nix files.
 check-fmt:
     git ls-files -z -- '*.nix' | while IFS= read -r -d '' file; do if test -f "$file"; then printf '%s\0' "$file"; fi; done | xargs -0 nix run --inputs-from ./nix-config nixpkgs#nixfmt-rfc-style -- --check
