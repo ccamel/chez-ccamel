@@ -14,18 +14,18 @@
 }:
 let
   # managed by update-resource
-  version = "0.30.0";
+  version = "0.39.4";
   source =
     {
       x86_64-linux = {
         url = "https://github.com/microsoft/apm/releases/download/v${version}/apm-linux-x86_64.tar.gz";
         # managed by update-resource
-        hash = "sha256-i4S+vxnDUPrzbSGuuzUNxlbQTAt6HCv46jXAyqDkS7k=";
+        hash = "sha256-7MNmLe1x4+30zmZ0MxOf3tcfAMGmop9X4HQAHYs/SUg=";
       };
       aarch64-darwin = {
         url = "https://github.com/microsoft/apm/releases/download/v${version}/apm-darwin-arm64.tar.gz";
         # managed by update-resource
-        hash = "sha256-HL2P77tfdP0OBfGWu4HP887Ch2+PjhouRdS3j6Eno3w=";
+        hash = "sha256-MqI1AFIzG1XxwS+NychHVQx+VJIqP7/A53U2teTds1c=";
       };
     }
     .${stdenv.hostPlatform.system}
