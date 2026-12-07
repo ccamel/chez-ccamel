@@ -5,11 +5,17 @@ on:
     branches: [main]
     paths:
       - "scripts/**/*.py"
+      - justfile
+      - nix-config/flake.nix
+      - nix-config/flake.lock
       - .github/workflows/lint-python.yml
   pull_request:
     branches: [main]
     paths:
       - "scripts/**/*.py"
+      - justfile
+      - nix-config/flake.nix
+      - nix-config/flake.lock
       - .github/workflows/lint-python.yml
 
 permissions:
@@ -32,4 +38,4 @@ jobs:
         uses: cachix/install-nix-action@v32
 
       - name: Lint Python
-        run: nix run --inputs-from ./nix-config nixpkgs#ruff -- check scripts
+        run: nix run --inputs-from ./nix-config nixpkgs#just -- check-python
