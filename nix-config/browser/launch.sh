@@ -22,7 +22,7 @@ cp "$ATELIER_OMP_CONFIG" "$agent_dir/config.yml"
 cp "$ATELIER_ZSHRC" "$HOME/.zshrc"
 herdr integration install omp >/dev/null
 
-cd "$HOME/project"
+cd "$HOME/project" || exit
 cat >README.md <<'EOF'
 # Greeting workshop
 

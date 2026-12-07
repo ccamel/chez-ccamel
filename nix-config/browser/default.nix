@@ -29,6 +29,7 @@ let
       lib.mapAttrsToList (name: value: "alias ${name}=${lib.escapeShellArg value}") aliases
     )}
     ${builtins.readFile (zshDir + "/config")}
+    export EDITOR=nvim
     source ${zsh-vi-mode}/share/zsh-vi-mode/zsh-vi-mode.plugin.zsh
     eval "$(starship init zsh)"
   '';

@@ -11,7 +11,12 @@ name=chez-aarch64
 # ELF header of an aarch64 executable, as the kernel prints it in binfmt entries.
 magic=7f454c460201010000000000000000000200b700
 
-if [ "$(uname -m)" = aarch64 ] || grep -qsx "magic $magic" "$binfmt"/*; then
+if [ "$(uname -m)" = aarch64 ]; then
+  exec "$@"
+fi
+
+export NIX_CONFIG="${NIX_CONFIG:+$NIX_CONFIG$'\n'}extra-platforms = aarch64-linux"
+if grep -qsx "magic $magic" "$binfmt"/*; then
   exec "$@"
 fi
 
@@ -33,5 +38,4 @@ cleanup() {
 trap cleanup EXIT
 trap 'exit 1' HUP INT TERM
 
-export NIX_CONFIG="${NIX_CONFIG:+$NIX_CONFIG$'\n'}extra-platforms = aarch64-linux"
 "$@"

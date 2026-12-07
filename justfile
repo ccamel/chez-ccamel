@@ -63,6 +63,10 @@ check-lua:
 check-python:
     nix run --inputs-from ./nix-config nixpkgs#ruff -- check scripts
 
+# Lint tracked shell scripts.
+check-shell:
+    git ls-files -z -- '*.sh' | xargs -0 nix run --inputs-from ./nix-config nixpkgs#shellcheck -- --shell=bash
+
 # Run Python unit tests.
 test-python:
     python3 -m unittest discover -s scripts/tests -v
@@ -85,7 +89,7 @@ check-secrets:
     cd nix-config && sops --decrypt secrets/git-corp.yaml > /dev/null
 
 # Run repository checks; secret validation is explicit via check-secrets.
-check: check-fmt check-lua check-python test-python check-readme check-skills
+check: check-fmt check-lua check-python check-shell test-python check-readme check-skills
     cd nix-config && nix flake check --all-systems . && nix run --inputs-from . nixpkgs#statix -- check .
 
 # Format tracked Nix files.
