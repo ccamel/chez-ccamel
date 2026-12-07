@@ -11,7 +11,6 @@ import argparse
 import subprocess
 import sys
 
-
 GROUPS = {
     "Breaking changes": {":boom:"},
     "Features": {":sparkles:"},

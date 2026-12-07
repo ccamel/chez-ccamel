@@ -1,14 +1,13 @@
 from __future__ import annotations
 
-import json
 import importlib.util
-from pathlib import Path
-from types import SimpleNamespace
+import json
 import sys
 import tempfile
 import unittest
+from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
-
 
 SCRIPT_PATH = Path(__file__).resolve().parents[1] / "update-resource.py"
 SPEC = importlib.util.spec_from_file_location("update_resource", SCRIPT_PATH)
@@ -47,9 +46,8 @@ class UpdateResourceTest(unittest.TestCase):
             update = UPDATER.release_update(resource)
         self.assertEqual(update.values, (("version", "1.2.3"), ("hash", HASH), ("hash", HASH)))
 
-        with patch.object(UPDATER, "latest_release", return_value=("v1.2.3", {"linux-1.2.3"})):
-            with self.assertRaisesRegex(UPDATER.UpdateError, "missing assets"):
-                UPDATER.release_update(resource)
+        with patch.object(UPDATER, "latest_release", return_value=("v1.2.3", {"linux-1.2.3"})), self.assertRaisesRegex(UPDATER.UpdateError, "missing assets"):
+            UPDATER.release_update(resource)
 
     def test_release_updates_hostkeep_and_kdbx_packages(self) -> None:
         cases = (
@@ -79,17 +77,15 @@ class UpdateResourceTest(unittest.TestCase):
 
     def test_release_rejects_empty_or_unexpected_tag_prefix(self) -> None:
         for name, tag in (("rtk", "1.2.3"), ("rtk", "v"), ("kdbx", "")):
-            with self.subTest(resource=name, tag=tag), patch.object(UPDATER, "latest_release", return_value=(tag, set())):
-                with self.assertRaisesRegex(UPDATER.UpdateError, "invalid tag"):
-                    UPDATER.release_update(UPDATER.RESOURCES[name])
+            with self.subTest(resource=name, tag=tag), patch.object(UPDATER, "latest_release", return_value=(tag, set())), self.assertRaisesRegex(UPDATER.UpdateError, "invalid tag"):
+                UPDATER.release_update(UPDATER.RESOURCES[name])
 
     def test_fetchurl_collection_rejects_missing_prefetch_hash(self) -> None:
         resource = UPDATER.FetchUrlResource("https://example.invalid/source", Path("package.nix"))
         with patch.object(UPDATER, "prefetch_hash", return_value=HASH):
             self.assertEqual(UPDATER.fetchurl_update(resource).values, (("hash", HASH),))
-        with patch.object(UPDATER.subprocess, "run", return_value=SimpleNamespace(stdout="{}")):
-            with self.assertRaisesRegex(UPDATER.UpdateError, "did not return a hash"):
-                UPDATER.prefetch_hash(resource.url)
+        with patch.object(UPDATER.subprocess, "run", return_value=SimpleNamespace(stdout="{}")), self.assertRaisesRegex(UPDATER.UpdateError, "did not return a hash"):
+            UPDATER.prefetch_hash(resource.url)
 
     def test_source_collection_derives_unstable_version_and_fake_hash(self) -> None:
         resource = UPDATER.GitHubSourceResource("owner/repo", Path("package.nix"), "package.json")
@@ -111,9 +107,8 @@ class UpdateResourceTest(unittest.TestCase):
         self.assertEqual(update.values, (("version", "2.3.4"), ("rev", REVISION), ("hash", HASH)))
 
     def test_source_manifest_requires_exactly_one_version(self) -> None:
-        with patch.object(UPDATER, "fetch_text", return_value='{"version": "1.0.0", "nested": {"version": "2.0.0"}}'):
-            with self.assertRaisesRegex(UPDATER.UpdateError, "exactly one version"):
-                UPDATER.manifest_version("owner/repo", REVISION, "package.json")
+        with patch.object(UPDATER, "fetch_text", return_value='{"version": "1.0.0", "nested": {"version": "2.0.0"}}'), self.assertRaisesRegex(UPDATER.UpdateError, "exactly one version"):
+            UPDATER.manifest_version("owner/repo", REVISION, "package.json")
         with patch.object(UPDATER, "fetch_text", return_value='[package]\nversion = "1.0.0"\n'):
             self.assertEqual(UPDATER.manifest_version("owner/repo", REVISION, "Cargo.toml"), "1.0.0")
         with patch.object(UPDATER, "fetch_text", return_value='version = "0.4.0"\nmin_herdr_version = "0.8.0"\n'):
@@ -123,9 +118,8 @@ class UpdateResourceTest(unittest.TestCase):
         result = SimpleNamespace(returncode=1, stdout="", stderr=f"error: hash mismatch\n  got: {HASH}\n")
         with patch.object(UPDATER.subprocess, "run", return_value=result):
             self.assertEqual(UPDATER.fake_build_hash(Path("package.nix"), marked(("hash", "lib.fakeHash"))), HASH)
-        with patch.object(UPDATER.subprocess, "run", return_value=SimpleNamespace(returncode=1, stdout="", stderr="hash mismatch")):
-            with self.assertRaisesRegex(UPDATER.UpdateError, "exactly one source hash"):
-                UPDATER.fake_build_hash(Path("package.nix"), "")
+        with patch.object(UPDATER.subprocess, "run", return_value=SimpleNamespace(returncode=1, stdout="", stderr="hash mismatch")), self.assertRaisesRegex(UPDATER.UpdateError, "exactly one source hash"):
+            UPDATER.fake_build_hash(Path("package.nix"), "")
 
     def test_fake_source_build_converts_builtin_fetch_hash_to_sri(self) -> None:
         base32 = "0nd91bcmqa0blirydrmpl63jxjzad1qbm32ndyx0j6h12mylc86k"
@@ -143,9 +137,8 @@ class UpdateResourceTest(unittest.TestCase):
         resource = UPDATER.NpmExtensionResource("@scope/package", Path("extensions.json"), "package")
         with patch.object(UPDATER, "fetch_json", return_value={"version": "2.0.0", "dist": {"integrity": "sha512-registry"}}):
             self.assertEqual(UPDATER.npm_update(resource).values, (("version", "2.0.0"), ("hash", "sha512-registry")))
-        with patch.object(UPDATER, "fetch_json", return_value={"version": "2.0.0", "dist": {}}):
-            with self.assertRaisesRegex(UPDATER.UpdateError, "dist.integrity"):
-                UPDATER.npm_update(resource)
+        with patch.object(UPDATER, "fetch_json", return_value={"version": "2.0.0", "dist": {}}), self.assertRaisesRegex(UPDATER.UpdateError, "dist.integrity"):
+            UPDATER.npm_update(resource)
 
     def test_npm_extension_update_changes_only_the_selected_extension(self) -> None:
         contents = '[{"pname": "one", "version": "1.0.0", "hash": "sha512-one"}, {"pname": "two", "version": "2.0.0", "hash": "sha512-two"}]'
@@ -195,21 +188,18 @@ class UpdateResourceTest(unittest.TestCase):
 
     def test_skills_lint_tools_rejects_malformed_sources_and_pin_counts(self) -> None:
         resource = UPDATER.SkillsLintToolsResource(Path("justfile"))
-        with patch.object(UPDATER, "github_commit", return_value=(REVISION, "2026-01-01")), patch.object(UPDATER, "fetch_json", return_value={}):
-            with self.assertRaisesRegex(UPDATER.UpdateError, "must include a string version"):
-                UPDATER.skills_lint_tools_update(resource)
+        with patch.object(UPDATER, "github_commit", return_value=(REVISION, "2026-01-01")), patch.object(UPDATER, "fetch_json", return_value={}), self.assertRaisesRegex(UPDATER.UpdateError, "must include a string version"):
+            UPDATER.skills_lint_tools_update(resource)
         values = (("skills-ref", REVISION), ("skill-check", "2.3.4"))
         pins = {
             "skills-ref": f'skills_ref := "{"b" * 40}"\n',
             "skill-check": 'skill_check := "1.0.0"\n',
         }
         for name, pin in pins.items():
-            with self.subTest(name=name, count=0):
-                with self.assertRaisesRegex(UPDATER.UpdateError, f"{name} pin, found 0"):
-                    UPDATER.update_skills_lint_tools(skills_justfile().replace(pin, ""), values)
-            with self.subTest(name=name, count=2):
-                with self.assertRaisesRegex(UPDATER.UpdateError, f"{name} pin, found 2"):
-                    UPDATER.update_skills_lint_tools(skills_justfile() + pin, values)
+            with self.subTest(name=name, count=0), self.assertRaisesRegex(UPDATER.UpdateError, f"{name} pin, found 0"):
+                UPDATER.update_skills_lint_tools(skills_justfile().replace(pin, ""), values)
+            with self.subTest(name=name, count=2), self.assertRaisesRegex(UPDATER.UpdateError, f"{name} pin, found 2"):
+                UPDATER.update_skills_lint_tools(skills_justfile() + pin, values)
 
     def test_markers_require_exact_count_and_order(self) -> None:
         with self.assertRaisesRegex(UPDATER.UpdateError, "exactly 2"):
@@ -224,12 +214,10 @@ class UpdateResourceTest(unittest.TestCase):
             self.assertEqual(UPDATER.parse_args().resources, ["rtk", "qmd"])
         with patch.object(sys, "argv", ["update-resource.py", "--group", "fast"]):
             self.assertEqual(UPDATER.parse_args().group, "fast")
-        with patch.object(sys, "argv", ["update-resource.py", "rtk", "--group", "fast"]):
-            with self.assertRaises(SystemExit):
-                UPDATER.parse_args()
-        with patch.object(sys, "argv", ["update-resource.py", "unknown"]):
-            with self.assertRaises(SystemExit):
-                UPDATER.parse_args()
+        with patch.object(sys, "argv", ["update-resource.py", "rtk", "--group", "fast"]), self.assertRaises(SystemExit):
+            UPDATER.parse_args()
+        with patch.object(sys, "argv", ["update-resource.py", "unknown"]), self.assertRaises(SystemExit):
+            UPDATER.parse_args()
 
     def test_argumentless_command_enumerates_every_resource_in_order(self) -> None:
         with patch.object(sys, "argv", ["update-resource.py"]), patch.object(UPDATER, "update_resource", return_value=0) as update_resource:

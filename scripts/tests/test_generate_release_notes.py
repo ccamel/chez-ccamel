@@ -6,7 +6,6 @@ import tempfile
 import unittest
 from pathlib import Path
 
-
 SCRIPT_PATH = Path(__file__).resolve().parents[1] / "generate-release-notes.py"
 
 
@@ -35,6 +34,7 @@ class GenerateReleaseNotesTest(unittest.TestCase):
     def generate(self, previous: str = "previous", current: str = "current") -> subprocess.CompletedProcess[str]:
         return subprocess.run(
             [sys.executable, str(SCRIPT_PATH), previous, current, "owner/repository"],
+            check=False,
             cwd=self.repository,
             capture_output=True,
             text=True,

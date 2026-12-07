@@ -13,7 +13,6 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-
 SECTIONS = ("agentic", "core", "neovim_plugins", "devops")
 README_SYSTEM = "x86_64-linux"
 NEOVIM_LOCKFILE = Path("nix-config/home/modules/neovim/config/lazy-lock.json")

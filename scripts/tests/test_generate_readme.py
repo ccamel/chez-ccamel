@@ -7,7 +7,6 @@ from pathlib import Path
 from typing import Any
 from unittest.mock import patch
 
-
 SCRIPT_PATH = Path(__file__).resolve().parents[1] / "generate-readme.py"
 SPEC = importlib.util.spec_from_file_location("generate_readme", SCRIPT_PATH)
 assert SPEC and SPEC.loader
@@ -74,13 +73,11 @@ class GenerateReadmeTest(unittest.TestCase):
 
         self.assertEqual(
             table,
-            "\n".join(
-                (
-                    "| Tool | Description |",
-                    "| --- | --- |",
-                    "| [Alpha v1.2.3](https://example.invalid/Alpha) | Alpha |",
-                    "| [beta v1.2.3](https://example.invalid/beta) | Beta \\| description |",
-                )
+            (
+                "| Tool | Description |\n"
+                "| --- | --- |\n"
+                "| [Alpha v1.2.3](https://example.invalid/Alpha) | Alpha |\n"
+                "| [beta v1.2.3](https://example.invalid/beta) | Beta \\| description |"
             ),
         )
         self.assertNotIn("Hidden", table)
@@ -88,13 +85,11 @@ class GenerateReadmeTest(unittest.TestCase):
     def test_render_neovim_plugins_sorts_and_shortens_commits(self) -> None:
         self.assertEqual(
             GENERATOR.render_neovim_plugins(neovim_plugins()),
-            "\n".join(
-                (
-                    "| Plugin | Branch | Commit |",
-                    "| --- | --- | --- |",
-                    "| Alpha.nvim | stable | `abcdef1` |",
-                    "| zeta.nvim | main | `1234567` |",
-                )
+            (
+                "| Plugin | Branch | Commit |\n"
+                "| --- | --- | --- |\n"
+                "| Alpha.nvim | stable | `abcdef1` |\n"
+                "| zeta.nvim | main | `1234567` |"
             ),
         )
 
@@ -114,26 +109,18 @@ class GenerateReadmeTest(unittest.TestCase):
 
         self.assertEqual(
             GENERATOR.render_tables(grouped_metadata)["agentic"],
-            "\n".join(
-                (
-                    "Agentic context",
-                    "",
-                    "### Harnesses",
-                    "",
-                    "Harness context",
-                    "",
-                    "| Component | Role |",
-                    "| --- | --- |",
-                    "| [Agent v1.2.3](https://example.invalid/Agent) | Agent |",
-                    "",
-                    "### Extensions",
-                    "",
-                    "Extension context",
-                    "",
-                    "| Component | Role |",
-                    "| --- | --- |",
-                    "| [Extension v1.2.3](https://example.invalid/Extension) | Extension |",
-                )
+            (
+                "Agentic context\n\n"
+                "### Harnesses\n\n"
+                "Harness context\n\n"
+                "| Component | Role |\n"
+                "| --- | --- |\n"
+                "| [Agent v1.2.3](https://example.invalid/Agent) | Agent |\n\n"
+                "### Extensions\n\n"
+                "Extension context\n\n"
+                "| Component | Role |\n"
+                "| --- | --- |\n"
+                "| [Extension v1.2.3](https://example.invalid/Extension) | Extension |"
             ),
         )
 

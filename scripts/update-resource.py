@@ -3,9 +3,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping
 import argparse
-from datetime import datetime
 import json
 import os
 import re
@@ -13,7 +11,9 @@ import ssl
 import subprocess
 import sys
 import tempfile
+from collections.abc import Mapping
 from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
 from types import MappingProxyType
 from urllib.error import HTTPError, URLError
@@ -259,7 +259,7 @@ def request_url(url: str, description: str) -> Request:
 
 def fetch_json(url: str, description: str) -> object:
     try:
-        with urlopen(request_url(url, description), context=UPSTREAM_SSL_CONTEXT) as response:  # noqa: S310  # URLs are constructed from fixed upstreams.
+        with urlopen(request_url(url, description), context=UPSTREAM_SSL_CONTEXT) as response:  # URLs are constructed from fixed upstreams.
             return json.load(response)
     except (HTTPError, URLError, OSError, json.JSONDecodeError) as error:
         raise UpdateError(f"could not fetch {description}: {error}") from error
@@ -267,7 +267,7 @@ def fetch_json(url: str, description: str) -> object:
 
 def fetch_text(url: str, description: str) -> str:
     try:
-        with urlopen(request_url(url, description), context=UPSTREAM_SSL_CONTEXT) as response:  # noqa: S310  # URLs are constructed from fixed upstreams.
+        with urlopen(request_url(url, description), context=UPSTREAM_SSL_CONTEXT) as response:  # URLs are constructed from fixed upstreams.
             return response.read().decode()
     except (HTTPError, URLError, OSError, UnicodeDecodeError) as error:
         raise UpdateError(f"could not fetch {description}: {error}") from error
@@ -309,7 +309,7 @@ def github_commit(repository: str, ref: str) -> tuple[str, str]:
     if not isinstance(date, str):
         raise UpdateError(f"commit {ref!r} for {repository} has an invalid author date: {date!r}")
     try:
-        datetime.fromisoformat(date.replace("Z", "+00:00"))
+        datetime.fromisoformat(date.replace("Z", "+00:00"))  # noqa: FURB162  # Required for Python 3.10 compatibility.
     except ValueError as error:
         raise UpdateError(f"commit {ref!r} for {repository} has an invalid author date: {date!r}") from error
     return revision, date[:10]
@@ -481,8 +481,7 @@ def fake_build_hash(package_file: Path, contents: str) -> str:
             ["nix", "build", "--no-link", "--impure", "--expr", build_expression(candidate)],
             check=False,
             cwd=ROOT,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
+            capture_output=True,
             text=True,
         )
     if result.returncode == 0:
