@@ -84,6 +84,10 @@
     lig = {
       enable = true;
       enableZshIntegration = true;
+      # Upstream's git completion tests invoke git inside the Nix sandbox.
+      package = inputs.lig.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
+        nativeCheckInputs = (old.nativeCheckInputs or [ ]) ++ [ pkgs.gitMinimal ];
+      });
       settings = {
         ui = {
           theme = "gruvbox";
