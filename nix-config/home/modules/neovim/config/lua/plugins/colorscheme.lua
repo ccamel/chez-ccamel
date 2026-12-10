@@ -6,7 +6,7 @@ return {
     opts = {
       style = "darker",
       colors = {
-        bg0 = "#000000",
+        bg0 = "#1d2021",
       },
     },
     config = function(_, opts)
