@@ -9,8 +9,6 @@
   imports = [ inputs.lig.homeModules.default ];
 
   home = {
-    # HerdR's embedded terminal does not apply bold ANSI colours as bright variants.
-    sessionVariables.EZA_COLORS = "di=94";
     sessionPath = [ "$HOME/.local/bin" ];
     file.".local/bin/.keep".text = "";
 

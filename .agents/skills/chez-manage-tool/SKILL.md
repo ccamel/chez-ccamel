@@ -21,8 +21,7 @@ Derive package availability, Home Manager options, and repository conventions fr
 2. Route the request before choosing files:
    - A shared daily CLI with a Home Manager `programs.<tool>` option or plain package belongs in `nix-config/home/modules/cli.nix`.
    - Shared configuration requiring a separate source file or activation hook belongs in a dedicated `nix-config/home/modules/<tool>/` directory imported by `nix-config/home/common.nix`. Otherwise, keep it in `cli.nix`.
-   - Shared agentic tools belong in a descriptor in `nix-config/agentic/packages.nix`, installed by Home Manager in the default user environment on both hosts. OMP extensions belong in `nix-config/agentic/omp-extensions.nix` and its npm metadata; preserve the OMP and HerdR integrations without starting agents or services automatically.
-   - Mark HerdR plugin-only descriptors with `install = false`; link their package through the integration instead of merging plugin roots into `home.packages`.
+   - Shared agentic tools belong in a descriptor in `nix-config/agentic/packages.nix`, installed by Home Manager in the default user environment on both hosts. OMP extensions belong in `nix-config/agentic/omp-extensions.nix` and its npm metadata; avoid starting agents or services automatically.
    - DevOps tools belong in a descriptor in `nix-config/toolboxes/devops.nix` and remain available through the separate `toolbox devops` shell.
    - Host-only behavior belongs in its owning `nix-config/hosts/forge/` or `nix-config/hosts/tinymac/` file, not the shared module graph.
    - When nixpkgs has no suitable package, add a focused `nix-config/packages/<tool>.nix`, call it through `pkgs.callPackage` in `nix-config/flake.nix`, and pass it through `toolboxArgsFor system` to the descriptor that consumes it. Home Manager receives those arguments as `agenticArgs`. Prefer an existing nixpkgs package or Home Manager option first.

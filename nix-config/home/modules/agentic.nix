@@ -5,15 +5,6 @@
   ...
 }:
 let
-  inherit (agenticArgs)
-    herdr
-    herdrAnnotate
-    herdrBar
-    herdrRadar
-    herdrRemote
-    herdrShellProgress
-    shepherdr
-    ;
   descriptors = import ../../agentic/packages.nix;
   ompConfig = (pkgs.formats.yaml { }).generate "omp-config.yml" (
     import ../../agentic/omp.nix { inherit pkgs; }
@@ -22,50 +13,11 @@ let
     builtins.fromJSON (builtins.readFile ../../agentic/omp-npm-extensions.json)
   );
   managedExtensionPattern = "^/nix/store/[a-z0-9]{32}-((${lib.concatStringsSep "|" extensionNames})-[^/]*|herdr-omp-release\\.ts)$";
-  shepherdrPlugin = pkgs.writeTextFile {
-    name = "shepherdr-herdr-plugin";
-    destination = "/herdr-plugin.toml";
-    text =
-      lib.replaceStrings [ ''command = ["shepherdr",'' ] [ ''command = ["${shepherdr}/bin/shepherdr",'' ]
-        (builtins.readFile ../../agentic/herdr/herdr-plugin.toml);
-  };
-  progressWatcher = pkgs.writeShellScript "herdr-shell-progress" ''
-    export HERDR_PLUGIN_CONFIG_DIR="''${XDG_CONFIG_HOME:-$HOME/.config}/herdr/plugins/config/bayoudhi.shell-progress"
-    exec ${herdrShellProgress}/target/release/herdr-shell-progress "$@"
-  '';
-  # Linking a plugin does not run its startup hooks in an existing server.
-  # On an explicit interactive launch, start those hooks without stopping panes.
-  herdrLauncher = pkgs.writeShellScriptBin "herdr" ''
-    session_args=()
-    if [ "$#" -eq 1 ] && [[ "$1" == --session=* ]]; then
-      session_args=("$1")
-    elif [ "$#" -eq 2 ] && [ "$1" = --session ]; then
-      session_args=("$1" "$2")
-    elif [ "$#" -ne 0 ]; then
-      exec ${herdr}/bin/herdr "$@"
-    fi
-    case "$(${herdr}/bin/herdr "''${session_args[@]}" status server)" in
-      *"status: running"*)
-        ${herdr}/bin/herdr "''${session_args[@]}" plugin action invoke state-start --plugin hhdebb.herdr-radar >/dev/null || \
-          echo "herdr: could not start radar; inspect the plugin logs" >&2
-        ${herdr}/bin/herdr "''${session_args[@]}" plugin action invoke start-titles --plugin herdr-bar >/dev/null || \
-          echo "herdr: could not start the title watcher; inspect the plugin logs" >&2
-        ;;
-    esac
-    exec ${herdr}/bin/herdr "$@"
-  '';
 in
 {
-  home.packages =
-    map (descriptor: descriptor.package agenticArgs) (
-      builtins.filter (descriptor: descriptor.install or true) descriptors
-    )
-    ++ [ (lib.hiPrio herdrLauncher) ];
-
-  programs.zsh.initContent = lib.mkAfter ''
-    HSP_BIN=''${HSP_BIN:-${progressWatcher}}
-    source ${herdrShellProgress}/shell/init.zsh
-  '';
+  home.packages = map (descriptor: descriptor.package agenticArgs) (
+    builtins.filter (descriptor: descriptor.install or true) descriptors
+  );
 
   home.activation.configureAgentic = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     if [ -z "''${DRY_RUN_CMD:-}" ]; then
@@ -89,30 +41,6 @@ in
           ${pkgs.coreutils}/bin/rm "$omp_tmp"
         fi
       fi
-      ${pkgs.coreutils}/bin/env -u PI_CONFIG_DIR -u PI_CODING_AGENT_DIR \
-        ${herdr}/bin/herdr integration install omp >/dev/null
-
-      config_home="''${XDG_CONFIG_HOME:-$HOME/.config}"
-      if [ ! -e "$config_home/herdr/config.toml" ] && [ ! -L "$config_home/herdr/config.toml" ]; then
-        ${pkgs.coreutils}/bin/install -Dm600 ${../../agentic/herdr/config.toml} "$config_home/herdr/config.toml"
-      fi
-
-      # Use the offline registry even if a different HerdR version is running;
-      # activation must neither start nor restart a server or its plugins.
-      offline_dir="$(${pkgs.coreutils}/bin/mktemp -d "''${TMPDIR:-/tmp}/herdr-offline.XXXXXXXX")"
-      for plugin in ${
-        lib.concatMapStringsSep " " (path: lib.escapeShellArg (toString path)) [
-          herdrAnnotate
-          shepherdrPlugin
-          herdrRemote
-          herdrRadar
-          herdrBar
-          herdrShellProgress
-        ]
-      }; do
-        HERDR_SOCKET_PATH="$offline_dir/socket" ${herdr}/bin/herdr plugin link "$plugin" --enabled >/dev/null
-      done
-      ${pkgs.coreutils}/bin/rmdir "$offline_dir"
     fi
   '';
 }

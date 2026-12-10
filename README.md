@@ -34,7 +34,7 @@ The control plane for agent sessions, tool access, configuration, and observable
 | Component | Role |
 | --- | --- |
 | [agtx v1.0.6](https://github.com/fynnfluegge/agtx) | Terminal-native development environment for coding agents. |
-| [HerdR v0.9.5](https://github.com/ogulcancelik/herdr) | Terminal-native multiplexer for AI coding agents. |
+| [herdr-core v0.1.20](https://github.com/herdrdev/herdr-core) | Persistent terminal runtime for coding agents. |
 | [OMP v19.4.11](https://github.com/can1357/oh-my-pi) | Terminal-first AI coding agent. |
 
 ### Coding agents
@@ -54,15 +54,9 @@ The integrations that make my harnesses feel at home.
 
 | Component | Role |
 | --- | --- |
-| [HerdR Annotate v0.21.1-unstable-2026-12-09](https://github.com/plannotator/herdr-annotate) | Annotate terminal selections and copy them as agent context. |
-| [HerdR Bar v0.14.0](https://github.com/jeffarese/herdr-bar) | Cmd+K command bar, agent icons, fuzzy search, and automatic tab titles for HerdR. |
-| [HerdR Radar v1.5.2](https://github.com/hhdebb/herdr-radar) | Vendor logos, agent status, and workspace grouping in the HerdR sidebar. |
-| [HerdR Remote v0.9.0](https://github.com/dcolinmorgan/herdr-remote) | Monitor and approve HerdR agents from a phone, menu bar, or Telegram. |
-| [HerdR Shell Progress v0.5.2](https://github.com/bayoudhi/herdr-shell-progress) | Show live progress for slow shell commands in the HerdR sidebar. |
 | [OMP Undo/Redo v1.8.1](https://github.com/Baylar55/omp-undo-redo) | Session-navigation history controls for OMP. |
 | [Pi Markdown Export v0.1.1](https://github.com/wassname/pi-md-export) | Export Pi sessions to Markdown files or the system clipboard. |
 | [Ponytail v5.3.3](https://github.com/DietrichGebert/ponytail) | Opinionated minimalism modes and skills for OMP. |
-| [shepherdr v0.1.0-unstable-2026-07-24](https://github.com/afogel/shepherdr) | Herdr plugin for auditable delegated coding agents. |
 | [System Prompt Switch v0.14.3](https://github.com/plantaeart/system-prompt-switch) | Session-scoped system prompt selection for OMP. |
 
 ### Operating tools
@@ -73,7 +67,6 @@ Tools for coordination, context, inspection, and efficient terminal output.
 | --- | --- |
 | [agent-top v0.32.1](https://agenttop.dev/) | Terminal dashboard for local coding agents. |
 | [APM v0.40.0](https://github.com/microsoft/apm) | Dependency manager for AI agent configuration. |
-| [Herd](https://gist.github.com/ccamel/46a021372c326f31fdb3b5a55b238214) | Coordinate multiple AI coding agents. |
 | [Hugging Face CLI v2.4.0](https://huggingface.co/docs/huggingface_hub/guides/cli) | Manage Hugging Face Hub models, datasets, Spaces, authentication, and downloads. |
 | [Livediff v3.4.0](https://github.com/SoCkEt7/Livediff) | Watch file diffs live in the terminal. |
 | [Ollama v0.40.21](https://ollama.com/) | Run local large language models. |
@@ -136,7 +129,6 @@ The curated plugins behind my opinionated [Neovim](https://neovim.io/) setup, bu
 | copilot.lua | master | `6b47f91` |
 | diffview.nvim | main | `4516612` |
 | flash.nvim | main | `5f0f270` |
-| focal.nvim | main | `25c946b` |
 | friendly-snippets | main | `7a1c9f7` |
 | git-conflict.nvim | main | `4bbfdd9` |
 | gitsigns.nvim | main | `c932f60` |

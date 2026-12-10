@@ -141,19 +141,6 @@ RESOURCES: Mapping[str, Resource] = MappingProxyType(
                 ("aarch64-linux", "omp-linux-arm64"),
             ),
         ),
-        "herdr": GitHubReleaseResource(
-            repository="ogulcancelik/herdr",
-            file=Path("nix-config/packages/herdr.nix"),
-            assets=(
-                ("x86_64-linux", "herdr-linux-x86_64"),
-                ("aarch64-darwin", "herdr-macos-aarch64"),
-                ("aarch64-linux", "herdr-linux-aarch64"),
-            ),
-        ),
-        "herd": FetchUrlResource(
-            url="https://gist.githubusercontent.com/ccamel/46a021372c326f31fdb3b5a55b238214/raw/herd",
-            file=Path("nix-config/packages/herd.nix"),
-        ),
         "livediff": GitHubReleaseResource(
             repository="SoCkEt7/Livediff",
             file=Path("nix-config/packages/livediff.nix"),
@@ -161,32 +148,6 @@ RESOURCES: Mapping[str, Resource] = MappingProxyType(
                 ("x86_64-linux", "livediff-v{version}-x86_64-unknown-linux-musl.tar.gz"),
                 ("aarch64-darwin", "livediff-v{version}-aarch64-apple-darwin.tar.gz"),
             ),
-        ),
-        "herdr-remote": GitHubSourceResource(
-            repository="dcolinmorgan/herdr-remote",
-            file=Path("nix-config/packages/herdr-remote.nix"),
-        ),
-        "herdr-radar": GitHubSourceResource(
-            repository="hhdebb/herdr-radar",
-            file=Path("nix-config/packages/herdr-radar.nix"),
-        ),
-        "herdr-annotate": GitHubSourceResource(
-            repository="plannotator/herdr-annotate",
-            file=Path("nix-config/packages/herdr-annotate.nix"),
-            branch_manifest="herdr-plugin.toml",
-        ),
-        "herdr-bar": GitHubSourceResource(
-            repository="jeffarese/herdr-bar",
-            file=Path("nix-config/packages/herdr-bar.nix"),
-        ),
-        "herdr-shell-progress": GitHubSourceResource(
-            repository="bayoudhi/herdr-shell-progress",
-            file=Path("nix-config/packages/herdr-shell-progress.nix"),
-        ),
-        "shepherdr": GitHubSourceResource(
-            repository="afogel/shepherdr",
-            file=Path("nix-config/packages/shepherdr.nix"),
-            branch_manifest="Cargo.toml",
         ),
         "qmd": QmdResource(file=Path("nix-config/packages/qmd.nix")),
         "skills-lint-tools": SkillsLintToolsResource(file=Path("justfile")),
@@ -198,14 +159,6 @@ FAST_STATIC_RESOURCES = frozenset(
     {
         "agtx",
         "omp",
-        "herdr",
-        "herd",
-        "herdr-remote",
-        "herdr-annotate",
-        "herdr-radar",
-        "shepherdr",
-        "herdr-bar",
-        "herdr-shell-progress",
     }
 )
 
@@ -374,7 +327,7 @@ def manifest_version(repository: str, revision: str, manifest: str) -> str:
     )
     if manifest == "package.json":
         matches = re.findall(r'"version"\s*:\s*"([^"\\]+)"', contents)
-    elif manifest in {"Cargo.toml", "herdr-plugin.toml"}:
+    elif manifest == "Cargo.toml":
         matches = re.findall(r'^version\s*=\s*"([^"\\]+)"\s*$', contents, flags=re.MULTILINE)
     else:
         raise UpdateError(f"unsupported manifest {manifest!r} for {repository}")
@@ -446,9 +399,6 @@ def build_expression(package_file: Path) -> str:
         "in pkgs.callPackage package ("
         "(pkgs.lib.optionalAttrs (arguments ? omp) { "
         "omp = pkgs.callPackage ./nix-config/packages/omp.nix { }; "
-        "}) // "
-        "(pkgs.lib.optionalAttrs (arguments ? herdr) { "
-        "herdr = pkgs.callPackage ./nix-config/packages/herdr.nix { }; "
         "}) // "
         "(pkgs.lib.optionalAttrs (arguments ? src) { src = flake.inputs.qmd; }) // "
         "(pkgs.lib.optionalAttrs (arguments ? upstreamQmd) { "

@@ -9,9 +9,7 @@ on:
       - justfile
       - nix-config/browser/**
       - nix-config/flake.*
-      - nix-config/packages/herdr.nix
       - nix-config/packages/omp.nix
-      - nix-config/agentic/herdr/config.toml
       - nix-config/agentic/omp.nix
       - nix-config/home/modules/starship/config.toml
       - nix-config/home/modules/zsh/**

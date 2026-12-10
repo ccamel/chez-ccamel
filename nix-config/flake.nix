@@ -67,14 +67,6 @@
             src = inputs.qmd;
           };
           lig = inputs.lig.packages.${system}.default;
-          herdr = pkgs.callPackage ./packages/herdr.nix { };
-          herdrBar = pkgs.callPackage ./packages/herdr-bar.nix { };
-          herdrShellProgress = pkgs.callPackage ./packages/herdr-shell-progress.nix { };
-          herdrAnnotate = pkgs.callPackage ./packages/herdr-annotate.nix { };
-          herdrRadar = pkgs.callPackage ./packages/herdr-radar.nix { };
-          herdrRemote = pkgs.callPackage ./packages/herdr-remote.nix { };
-          shepherdr = pkgs.callPackage ./packages/shepherdr.nix { };
-          herd = pkgs.callPackage ./packages/herd.nix { inherit herdr omp; };
           rtk = pkgs.callPackage ./packages/rtk.nix { };
           apm = pkgs.callPackage ./packages/apm.nix { };
           livediff = pkgs.callPackage ./packages/livediff.nix { };
@@ -85,14 +77,6 @@
           inherit
             pkgs
             omp
-            herdr
-            herdrAnnotate
-            herdrBar
-            herdrRadar
-            herdrShellProgress
-            herdrRemote
-            shepherdr
-            herd
             rtk
             livediff
             kdbx

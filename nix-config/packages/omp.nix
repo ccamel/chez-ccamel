@@ -45,7 +45,7 @@ stdenvNoCC.mkDerivation {
   # bundle trailer, so only the dynamic-linker path is fixed via a wrapper
   # that execs the untouched binary through the correct `ld.so`; glibc's own
   # loader already finds libc/libm/libpthread/libdl next to itself. Preserve
-  # argv[0] so Lig's process mirror exposes omp, not ld.so, to HerdR.
+  # argv[0] so Lig's process mirror exposes omp rather than ld.so.
   nativeBuildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [ makeWrapper ];
 
   installPhase =

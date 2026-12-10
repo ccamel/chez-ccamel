@@ -50,15 +50,13 @@ class UpdateResourceTest(unittest.TestCase):
             UPDATER.release_update(resource)
 
     def test_release_updates_arm_linux_hashes_in_package_order(self) -> None:
-        for name, arm_asset in (("omp", "omp-linux-arm64"), ("herdr", "herdr-linux-aarch64")):
-            with self.subTest(resource=name):
-                resource = UPDATER.RESOURCES[name]
-                assets = [asset for _, asset in resource.assets]
-                with patch.object(UPDATER, "latest_release", return_value=("v1.2.3", set(assets))), patch.object(UPDATER, "prefetch_hash", side_effect=assets):
-                    update = UPDATER.release_update(resource)
-                rendered = UPDATER.apply_update(resource, update)
-                arm_block = rendered.split("aarch64-linux = {", 1)[1].split("};", 1)[0]
-                self.assertIn(f'hash = "{arm_asset}";', arm_block)
+        resource = UPDATER.RESOURCES["omp"]
+        assets = [asset for _, asset in resource.assets]
+        with patch.object(UPDATER, "latest_release", return_value=("v1.2.3", set(assets))), patch.object(UPDATER, "prefetch_hash", side_effect=assets):
+            update = UPDATER.release_update(resource)
+        rendered = UPDATER.apply_update(resource, update)
+        arm_block = rendered.split("aarch64-linux = {", 1)[1].split("};", 1)[0]
+        self.assertIn('hash = "omp-linux-arm64";', arm_block)
 
     def test_release_updates_hostkeep_and_kdbx_packages(self) -> None:
         cases = (
@@ -122,8 +120,6 @@ class UpdateResourceTest(unittest.TestCase):
             UPDATER.manifest_version("owner/repo", REVISION, "package.json")
         with patch.object(UPDATER, "fetch_text", return_value='[package]\nversion = "1.0.0"\n'):
             self.assertEqual(UPDATER.manifest_version("owner/repo", REVISION, "Cargo.toml"), "1.0.0")
-        with patch.object(UPDATER, "fetch_text", return_value='version = "0.4.0"\nmin_herdr_version = "0.8.0"\n'):
-            self.assertEqual(UPDATER.manifest_version("owner/repo", REVISION, "herdr-plugin.toml"), "0.4.0")
 
     def test_fake_source_build_extracts_only_nix_reported_hash(self) -> None:
         for error in (f"error: hash mismatch\n  got: {HASH}\n", f"error: NAR hash mismatch, expected '{HASH}' but got '{HASH}'\n"):
