@@ -13,11 +13,35 @@ let
     builtins.fromJSON (builtins.readFile ../../agentic/omp-npm-extensions.json)
   );
   managedExtensionPattern = "^/nix/store/[a-z0-9]{32}-((${lib.concatStringsSep "|" extensionNames})-[^/]*|herdr-omp-release\\.ts)$";
+  hr808 = pkgs.fetchFromGitHub {
+    owner = "evanhickman";
+    repo = "herdr-layouts";
+    rev = "ca4fb80bb94ae1916af87bbc812321cf1a3e2da5";
+    hash = "sha256-EEVSL2wGRj9Wwuih8grELFh+BECcsl5r5sHwIWw1e5Y=";
+  };
 in
 {
   home.packages = map (descriptor: descriptor.package agenticArgs) (
     builtins.filter (descriptor: descriptor.install or true) descriptors
   );
+
+  xdg.configFile = {
+    "herdr-app/layouts/hr808.json".source = "${hr808}/hr808/layouts/hr808.json";
+    "herdr-app/layouts/hr808.svg".source = "${hr808}/hr808/layouts/hr808.svg";
+    "herdr-app/themes/hr808.json".source = "${hr808}/hr808/themes/hr808.json";
+    "herdr-app/mods/hr808" = {
+      source = "${hr808}/hr808/mods/hr808";
+      recursive = true;
+    };
+    "herdr-app/mods/hr808-agents" = {
+      source = "${hr808}/hr808/mods/hr808-agents";
+      recursive = true;
+    };
+    "herdr-app/mods/hr808-spaces" = {
+      source = "${hr808}/hr808/mods/hr808-spaces";
+      recursive = true;
+    };
+  };
 
   home.activation.configureAgentic = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     if [ -z "''${DRY_RUN_CMD:-}" ]; then
