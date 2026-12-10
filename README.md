@@ -54,7 +54,7 @@ The integrations that make my harnesses feel at home.
 
 | Component | Role |
 | --- | --- |
-| [HerdR Annotate v0.14.0-unstable-2026-11-30](https://github.com/plannotator/herdr-annotate) | Annotate terminal selections and copy them as agent context. |
+| [HerdR Annotate v0.21.1-unstable-2026-12-09](https://github.com/plannotator/herdr-annotate) | Annotate terminal selections and copy them as agent context. |
 | [HerdR Bar v0.14.0](https://github.com/jeffarese/herdr-bar) | Cmd+K command bar, agent icons, fuzzy search, and automatic tab titles for HerdR. |
 | [HerdR Radar v1.5.2](https://github.com/hhdebb/herdr-radar) | Vendor logos, agent status, and workspace grouping in the HerdR sidebar. |
 | [HerdR Remote v0.8.1](https://github.com/dcolinmorgan/herdr-remote) | Monitor and approve HerdR agents from a phone, menu bar, or Telegram. |

@@ -5,15 +5,15 @@
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "herdr-annotate";
   # managed by update-resource
-  version = "0.14.0-unstable-2026-11-30";
+  version = "0.21.1-unstable-2026-12-09";
 
   # Cargo.lock is read during evaluation, including on the other host platform.
   src =
     let
       # managed by update-resource
-      rev = "ba3ca14e00cdcb01d6833b064c731ba3efe2cac0";
+      rev = "55662acdaf217a33c8a77006f19dac07189c7868";
       # managed by update-resource
-      hash = "sha256-0yBGfRUBGgm6b1aMunBo6ssuh6G35uZzpAsoXNkKqVk=";
+      hash = "sha256-P+HZZLEnzoXtd6XOehzRy/LVULU9pVICRIqc0X/cSB8=";
     in
     builtins.fetchTarball {
       url = "https://github.com/plannotator/herdr-annotate/archive/${rev}.tar.gz";

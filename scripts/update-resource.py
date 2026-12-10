@@ -488,9 +488,10 @@ def fake_build_hash(package_file: Path, contents: str) -> str:
         )
     if result.returncode == 0:
         raise UpdateError(f"Nix accepted lib.fakeHash while building {package_file}")
-    hashes = re.findall(r"got:\s*(sha256-[A-Za-z0-9+/=]+|sha256:[0-9abcdfghijklmnpqrsvwxyz]{52})", f"{result.stdout}\n{result.stderr}")
+    output = f"{result.stdout}\n{result.stderr}".strip()
+    hashes = re.findall(r"(?:got:\s*|but got\s+['\"])(sha256-[A-Za-z0-9+/=]+|sha256:[0-9abcdfghijklmnpqrsvwxyz]{52})", output)
     if len(hashes) != 1:
-        raise UpdateError(f"Nix did not return exactly one source hash while building {package_file}")
+        raise UpdateError(f"Nix did not return exactly one source hash while building {package_file}:\n{output}")
     if hashes[0].startswith("sha256:"):
         try:
             converted = subprocess.run(

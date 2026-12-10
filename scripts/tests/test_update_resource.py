@@ -126,10 +126,10 @@ class UpdateResourceTest(unittest.TestCase):
             self.assertEqual(UPDATER.manifest_version("owner/repo", REVISION, "herdr-plugin.toml"), "0.4.0")
 
     def test_fake_source_build_extracts_only_nix_reported_hash(self) -> None:
-        result = SimpleNamespace(returncode=1, stdout="", stderr=f"error: hash mismatch\n  got: {HASH}\n")
-        with patch.object(UPDATER.subprocess, "run", return_value=result):
-            self.assertEqual(UPDATER.fake_build_hash(Path("package.nix"), marked(("hash", "lib.fakeHash"))), HASH)
-        with patch.object(UPDATER.subprocess, "run", return_value=SimpleNamespace(returncode=1, stdout="", stderr="hash mismatch")), self.assertRaisesRegex(UPDATER.UpdateError, "exactly one source hash"):
+        for error in (f"error: hash mismatch\n  got: {HASH}\n", f"error: NAR hash mismatch, expected '{HASH}' but got '{HASH}'\n"):
+            with self.subTest(error=error), patch.object(UPDATER.subprocess, "run", return_value=SimpleNamespace(returncode=1, stdout="", stderr=error)):
+                self.assertEqual(UPDATER.fake_build_hash(Path("package.nix"), marked(("hash", "lib.fakeHash"))), HASH)
+        with patch.object(UPDATER.subprocess, "run", return_value=SimpleNamespace(returncode=1, stdout="", stderr="network unreachable")), self.assertRaisesRegex(UPDATER.UpdateError, "network unreachable"):
             UPDATER.fake_build_hash(Path("package.nix"), "")
 
     def test_fake_source_build_converts_builtin_fetch_hash_to_sri(self) -> None:
