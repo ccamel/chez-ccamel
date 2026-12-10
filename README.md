@@ -45,8 +45,8 @@ The interchangeable specialist CLIs run within the wider workflow.
 | --- | --- |
 | [Antigravity CLI v1.5.21](https://antigravity.google/product/antigravity-cli) | Google's terminal-native agentic coding CLI. |
 | [Claude Code v2.1.331](https://docs.anthropic.com/en/docs/claude-code/overview) | Anthropic's agentic coding CLI. |
-| [Codex v0.172.0](https://openai.com/codex/) | OpenAI coding agent. |
-| [GitHub Copilot CLI v1.0.114](https://github.com/github/copilot-cli) | GitHub Copilot coding agent. |
+| [Codex v0.174.0](https://openai.com/codex/) | OpenAI coding agent. |
+| [GitHub Copilot CLI v1.0.118](https://github.com/github/copilot-cli) | GitHub Copilot coding agent. |
 
 ### Extensions and integrations
 
@@ -72,11 +72,11 @@ Tools for coordination, context, inspection, and efficient terminal output.
 | Component | Role |
 | --- | --- |
 | [agent-top v0.32.1](https://agenttop.dev/) | Terminal dashboard for local coding agents. |
-| [APM v0.39.4](https://github.com/microsoft/apm) | Dependency manager for AI agent configuration. |
+| [APM v0.40.0](https://github.com/microsoft/apm) | Dependency manager for AI agent configuration. |
 | [Herd](https://gist.github.com/ccamel/46a021372c326f31fdb3b5a55b238214) | Coordinate multiple AI coding agents. |
 | [Hugging Face CLI v2.4.0](https://huggingface.co/docs/huggingface_hub/guides/cli) | Manage Hugging Face Hub models, datasets, Spaces, authentication, and downloads. |
 | [Livediff v3.4.0](https://github.com/SoCkEt7/Livediff) | Watch file diffs live in the terminal. |
-| [Ollama v0.40.18](https://ollama.com/) | Run local large language models. |
+| [Ollama v0.40.21](https://ollama.com/) | Run local large language models. |
 | [QMD v2.9.0](https://github.com/tobi/qmd) | On-device search engine for markdown notes, meeting transcripts, and knowledge bases. |
 | [rtk v1.3.0](https://github.com/rtk-ai/rtk) | Command-output optimizer. |
 <!-- END_GENERATED_AGENTIC -->
@@ -100,21 +100,21 @@ The terminal is home. These are the essential tools that define my everyday envi
 | [fzf v0.75.0](https://github.com/junegunn/fzf) | Fuzzy finder for the command line. |
 | [Ghostty v1.4.0](https://ghostty.org/) | Terminal emulator. |
 | [Git v2.56.1](https://git-scm.com/) | Distributed version control system. |
-| [GitHub CLI v2.106.0](https://cli.github.com/) | GitHub's command-line interface. |
+| [GitHub CLI v2.106.1](https://cli.github.com/) | GitHub's command-line interface. |
 | [Glow v3.0.0](https://github.com/charmbracelet/glow) | Terminal markdown reader. |
 | [ImageMagick v7.1.2-36](https://imagemagick.org/) | Command-line toolkit for image manipulation. |
 | [jq v1.8.2](https://jqlang.org/) | Command-line JSON processor. |
 | [kdbx v0.14.0](https://github.com/daxartio/kdbx) | Terminal password manager for KDBX databases. |
 | [lazydocker v0.25.2](https://github.com/jesseduffield/lazydocker) | Terminal UI for Docker. |
-| [Lig v1.4.8](https://github.com/KevenGoncalves/lig) | IDE-style autocomplete for the terminal. |
-| [Neovim v0.12.6](https://neovim.io/) | Editor built around LazyVim. |
+| [Lig v1.4.10](https://github.com/KevenGoncalves/lig) | IDE-style autocomplete for the terminal. |
+| [Neovim v0.12.7](https://neovim.io/) | Editor built around LazyVim. |
 | [poppler-utils v26.11.0](https://poppler.freedesktop.org/) | Command-line utilities for PDF inspection and extraction. |
 | [Python v3.14.10](https://www.python.org/) | General-purpose programming language. |
 | [qpdf v12.4.2](https://qpdf.sourceforge.io/) | Command-line tools for PDF transformation and inspection. |
 | [ripgrep v15.2.0](https://github.com/BurntSushi/ripgrep) | Fast recursive text search. |
 | [Starship v1.27.0](https://starship.rs/) | Cross-shell prompt. |
 | [Tig v2.6.1](https://jonas.github.io/tig/) | Text-mode interface for Git. |
-| [witr v0.3.4](https://github.com/pranshuparmar/witr) | Trace processes and ports back to what started them. |
+| [witr v0.4.0](https://github.com/pranshuparmar/witr) | Trace processes and ports back to what started them. |
 | [yq v4.54.1](https://github.com/mikefarah/yq) | Portable command-line YAML processor. |
 | [zip v3.0](https://infozip.sourceforge.net/) | Command-line utility for creating ZIP archives. |
 | [zoxide v0.10.0](https://github.com/ajeetdsouza/zoxide) | Smarter directory navigation. |
@@ -132,41 +132,41 @@ The curated plugins behind my opinionated [Neovim](https://neovim.io/) setup, bu
 | blink.cmp | main | `78336bc` |
 | bufferline.nvim | main | `655133c` |
 | catppuccin | main | `edefef7` |
-| conform.nvim | master | `3b3a6a2` |
+| conform.nvim | master | `a4938f6` |
 | copilot.lua | master | `6b47f91` |
 | diffview.nvim | main | `4516612` |
 | flash.nvim | main | `5f0f270` |
 | focal.nvim | main | `25c946b` |
 | friendly-snippets | main | `7a1c9f7` |
 | git-conflict.nvim | main | `4bbfdd9` |
-| gitsigns.nvim | main | `3a807e2` |
+| gitsigns.nvim | main | `c932f60` |
 | grug-far.nvim | main | `91b7e58` |
 | image.nvim | master | `365e2ac` |
 | lazy.nvim | main | `85c7ff3` |
 | lazydev.nvim | main | `ff2cbcb` |
-| LazyVim | main | `0fa4a84` |
+| LazyVim | main | `855de22` |
 | lualine.nvim | master | `221ce6b` |
 | mason-lspconfig.nvim | main | `761d376` |
 | mason.nvim | main | `2a6940a` |
 | mini.ai | main | `813d10a` |
 | mini.icons | main | `5d58117` |
 | mini.pairs | main | `e332261` |
-| neogit | master | `08e2f8f` |
+| neogit | master | `0c367e5` |
 | noice.nvim | main | `7bfd942` |
 | nui.nvim | main | `10fc361` |
 | nvim-lint | master | `6bf29b9` |
 | nvim-lspconfig | master | `06aa01d` |
-| nvim-treesitter | main | `5cd21b8` |
+| nvim-treesitter | main | `a7250f6` |
 | nvim-treesitter-textobjects | main | `5c7b026` |
 | nvim-ts-autotag | main | `d7220b5` |
-| onedark.nvim | master | `bc9c9bd` |
+| onedark.nvim | master | `eefd080` |
 | persistence.nvim | main | `b20b2a7` |
 | plenary.nvim | master | `74b06c6` |
 | render-markdown.nvim | main | `d0eec75` |
-| snacks.nvim | main | `882c996` |
+| snacks.nvim | main | `e620d01` |
 | todo-comments.nvim | main | `31e3c38` |
 | tokyonight.nvim | main | `d8e9ca6` |
-| trouble.nvim | main | `bd67efe` |
+| trouble.nvim | main | `2013559` |
 | ts-comments.nvim | main | `a59d609` |
 | which-key.nvim | main | `3aab214` |
 <!-- END_GENERATED_NEOVIM_PLUGINS -->
