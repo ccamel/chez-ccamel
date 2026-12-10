@@ -7,23 +7,23 @@
 }:
 let
   # managed by update-resource
-  version = "19.4.0";
+  version = "19.4.11";
   source =
     {
       x86_64-linux = {
         url = "https://github.com/can1357/oh-my-pi/releases/download/v${version}/omp-linux-x64";
         # managed by update-resource
-        hash = "sha256-LxxFX1wp00lgiXH7sPKxiOlIaJJP1EfvUQesQyCUY/U=";
+        hash = "sha256-Z34TpXQfu3tUhXmfkOLFST067JzCLMuYvY/oHNrDROc=";
       };
       aarch64-darwin = {
         url = "https://github.com/can1357/oh-my-pi/releases/download/v${version}/omp-darwin-arm64";
         # managed by update-resource
-        hash = "sha256-Z7LM53S9NTxNQCpuoXEMowUGA/7uxgwqxUrUU1FL6mI=";
+        hash = "sha256-sssq7UCaswQBGEcEJy+Q1NkkzAsPj1GGehgtkN9gxaU=";
       };
       aarch64-linux = {
         url = "https://github.com/can1357/oh-my-pi/releases/download/v${version}/omp-linux-arm64";
         # managed by update-resource
-        hash = "sha256-Okqb5yL87EgxYnxTr6H8aasYy+jzqYsfOotRIkJd3sQ=";
+        hash = "sha256-7HpTQYVipJdQJidtnGdQqBzxzCVwBxpd71agEQr+ZWY=";
       };
     }
     .${stdenvNoCC.hostPlatform.system}

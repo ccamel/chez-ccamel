@@ -7,15 +7,15 @@
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "herdr-remote";
   # managed by update-resource
-  version = "0.8.1";
+  version = "0.9.0";
 
   src = fetchFromGitHub {
     owner = "dcolinmorgan";
     repo = "herdr-remote";
     # managed by update-resource
-    rev = "6843636df54386781de122211d8a8d354fac2dbd";
+    rev = "590a1c4c552352a00a6386f88f73c9f618c26677";
     # managed by update-resource
-    hash = "sha256-D1bqHgIRumsSS8ejleC+RH0CUp2Uyr+2MNWSMy9NTHs=";
+    hash = "sha256-jgwuS5AfyKdiJc/NG/9HXrXqdQ6k6pE203hcV8jAVcs=";
   };
 
   dontBuild = true;
