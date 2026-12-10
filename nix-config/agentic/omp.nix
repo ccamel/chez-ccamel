@@ -6,7 +6,8 @@ in
   extensions = map (extension: "${extension.package { inherit pkgs; }}") extensions;
   symbolPreset = "nerd";
   statusLine.preset = "nerd";
-  theme.dark = "titanium";
+  statusLine.separator = "powerline-thin";
+  theme.dark = "dark-tundra";
   setupVersion = 2;
   modelRoles = {
     advisor = "openai-codex/gpt-5.6-sol:xhigh";
@@ -21,6 +22,7 @@ in
     default = "openai-codex/gpt-5.6-terra:high";
   };
   terminal.showProgress = true;
+  codexResets.autoRedeemWeekly = "no";
   display = {
     smoothStreaming = true;
     shimmer = "classic";
