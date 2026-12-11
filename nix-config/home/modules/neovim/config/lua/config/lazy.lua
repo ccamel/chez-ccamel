@@ -37,6 +37,8 @@ require("lazy").setup({
     notify = false, -- notify on update
   }, -- automatically check for plugin updates
   performance = {
+    -- Nix generations can replace files with the same size and mtime.
+    cache = { enabled = false },
     rtp = {
       -- disable some rtp plugins
       disabled_plugins = {
