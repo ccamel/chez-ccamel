@@ -1,5 +1,6 @@
 {
   agenticArgs,
+  config,
   lib,
   pkgs,
   ...
@@ -29,21 +30,15 @@ in
     "herdr-app/layouts/hr808.json".source = "${hr808}/hr808/layouts/hr808.json";
     "herdr-app/layouts/hr808.svg".source = "${hr808}/hr808/layouts/hr808.svg";
     "herdr-app/themes/hr808.json".source = "${hr808}/hr808/themes/hr808.json";
-    "herdr-app/mods/hr808" = {
-      source = "${hr808}/hr808/mods/hr808";
-      recursive = true;
-    };
-    "herdr-app/mods/hr808-agents" = {
-      source = "${hr808}/hr808/mods/hr808-agents";
-      recursive = true;
-    };
-    "herdr-app/mods/hr808-spaces" = {
-      source = "${hr808}/hr808/mods/hr808-spaces";
-      recursive = true;
-    };
   };
 
-  home.activation.configureAgentic = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+  home.activation.configureAgentic = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    # Herdr rejects imports that resolve outside a mod's directory.
+    for mod in hr808 hr808-agents hr808-spaces; do
+      $DRY_RUN_CMD ${pkgs.coreutils}/bin/mkdir -p "${config.xdg.configHome}/herdr-app/mods/$mod"
+      $DRY_RUN_CMD ${pkgs.coreutils}/bin/cp -R --remove-destination "${hr808}/hr808/mods/$mod/." "${config.xdg.configHome}/herdr-app/mods/$mod/"
+    done
+
     if [ -z "''${DRY_RUN_CMD:-}" ]; then
       omp_dir="$HOME/.omp/agent"
       ${pkgs.coreutils}/bin/mkdir -p "$omp_dir/extensions"
