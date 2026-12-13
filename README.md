@@ -35,7 +35,7 @@ The control plane for agent sessions, tool access, configuration, and observable
 | --- | --- |
 | [agtx v1.0.6](https://github.com/fynnfluegge/agtx) | Terminal-native development environment for coding agents. |
 | [herdr-core v0.1.20](https://github.com/herdrdev/herdr-core) | Persistent terminal runtime for coding agents. |
-| [OMP v19.4.11](https://github.com/can1357/oh-my-pi) | Terminal-first AI coding agent. |
+| [OMP v19.6.0](https://github.com/can1357/oh-my-pi) | Terminal-first AI coding agent. |
 
 ### Coding agents
 
@@ -56,7 +56,7 @@ The integrations that make my harnesses feel at home.
 | --- | --- |
 | [OMP Undo/Redo v1.8.1](https://github.com/Baylar55/omp-undo-redo) | Session-navigation history controls for OMP. |
 | [Pi Markdown Export v0.1.1](https://github.com/wassname/pi-md-export) | Export Pi sessions to Markdown files or the system clipboard. |
-| [Ponytail v5.3.3](https://github.com/DietrichGebert/ponytail) | Opinionated minimalism modes and skills for OMP. |
+| [Ponytail v5.4.0](https://github.com/DietrichGebert/ponytail) | Opinionated minimalism modes and skills for OMP. |
 | [System Prompt Switch v0.14.3](https://github.com/plantaeart/system-prompt-switch) | Session-scoped system prompt selection for OMP. |
 
 ### Operating tools

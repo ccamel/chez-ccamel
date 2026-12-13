@@ -16,8 +16,8 @@
   {
     "pname": "ponytail",
     "npmPackage": "@dietrichgebert/ponytail",
-    "version": "5.3.3",
-    "hash": "sha512-Gq0ESMi1ZkcY+dvH1dyhOzR3+pYQ/LGW39E4dExcCzhaLe1AMPE43sPrW/JbEiaC986dUWeSzs97WfTABLkdDg==",
+    "version": "5.4.0",
+    "hash": "sha512-OF8l9fZ2/Dk01nxqDhS3C2qZOILIoSBdj261tP/og7P/UnJ1+AvaDedG9swL3KoNE//C6RqOqpXfr5gYJuqfig==",
     "description": "Opinionated minimalism modes and skills for OMP.",
     "homepage": "https://github.com/DietrichGebert/ponytail",
     "license": "mit",
