@@ -43,9 +43,9 @@ The interchangeable specialist CLIs run within the wider workflow.
 
 | Component | Role |
 | --- | --- |
-| [Antigravity CLI v1.5.21](https://antigravity.google/product/antigravity-cli) | Google's terminal-native agentic coding CLI. |
+| [Antigravity CLI v1.5.29](https://antigravity.google/product/antigravity-cli) | Google's terminal-native agentic coding CLI. |
 | [Claude Code v2.1.331](https://docs.anthropic.com/en/docs/claude-code/overview) | Anthropic's agentic coding CLI. |
-| [Codex v0.174.0](https://openai.com/codex/) | OpenAI coding agent. |
+| [Codex v0.175.0](https://openai.com/codex/) | OpenAI coding agent. |
 | [GitHub Copilot CLI v1.0.118](https://github.com/github/copilot-cli) | GitHub Copilot coding agent. |
 
 ### Extensions and integrations
@@ -66,7 +66,7 @@ Tools for coordination, context, inspection, and efficient terminal output.
 | Component | Role |
 | --- | --- |
 | [agent-top v0.32.1](https://agenttop.dev/) | Terminal dashboard for local coding agents. |
-| [APM v0.40.0](https://github.com/microsoft/apm) | Dependency manager for AI agent configuration. |
+| [APM v0.40.2](https://github.com/microsoft/apm) | Dependency manager for AI agent configuration. |
 | [Hugging Face CLI v2.4.0](https://huggingface.co/docs/huggingface_hub/guides/cli) | Manage Hugging Face Hub models, datasets, Spaces, authentication, and downloads. |
 | [Livediff v3.4.0](https://github.com/SoCkEt7/Livediff) | Watch file diffs live in the terminal. |
 | [Ollama v0.40.21](https://ollama.com/) | Run local large language models. |
@@ -105,7 +105,7 @@ The terminal is home. These are the essential tools that define my everyday envi
 | [Python v3.14.10](https://www.python.org/) | General-purpose programming language. |
 | [qpdf v12.4.2](https://qpdf.sourceforge.io/) | Command-line tools for PDF transformation and inspection. |
 | [ripgrep v15.2.0](https://github.com/BurntSushi/ripgrep) | Fast recursive text search. |
-| [Starship v1.27.0](https://starship.rs/) | Cross-shell prompt. |
+| [Starship v1.28.0](https://starship.rs/) | Cross-shell prompt. |
 | [Tig v2.6.1](https://jonas.github.io/tig/) | Text-mode interface for Git. |
 | [witr v0.4.0](https://github.com/pranshuparmar/witr) | Trace processes and ports back to what started them. |
 | [yq v4.54.1](https://github.com/mikefarah/yq) | Portable command-line YAML processor. |
@@ -125,13 +125,13 @@ The curated plugins behind my opinionated [Neovim](https://neovim.io/) setup, bu
 | blink.cmp | main | `78336bc` |
 | bufferline.nvim | main | `655133c` |
 | catppuccin | main | `edefef7` |
-| conform.nvim | master | `a4938f6` |
-| copilot.lua | master | `6b47f91` |
+| conform.nvim | master | `d016443` |
+| copilot.lua | master | `e32af8b` |
 | diffview.nvim | main | `4516612` |
 | flash.nvim | main | `5f0f270` |
 | friendly-snippets | main | `7a1c9f7` |
 | git-conflict.nvim | main | `4bbfdd9` |
-| gitsigns.nvim | main | `c932f60` |
+| gitsigns.nvim | main | `18afa45` |
 | grug-far.nvim | main | `91b7e58` |
 | image.nvim | master | `365e2ac` |
 | lazy.nvim | main | `85c7ff3` |
@@ -143,21 +143,21 @@ The curated plugins behind my opinionated [Neovim](https://neovim.io/) setup, bu
 | mini.ai | main | `813d10a` |
 | mini.icons | main | `5d58117` |
 | mini.pairs | main | `e332261` |
-| neogit | master | `0c367e5` |
+| neogit | master | `cfc6900` |
 | noice.nvim | main | `7bfd942` |
 | nui.nvim | main | `10fc361` |
-| nvim-lint | master | `6bf29b9` |
-| nvim-lspconfig | master | `06aa01d` |
-| nvim-treesitter | main | `a7250f6` |
+| nvim-lint | master | `232133d` |
+| nvim-lspconfig | master | `6b6f65d` |
+| nvim-treesitter | main | `194492a` |
 | nvim-treesitter-textobjects | main | `5c7b026` |
-| nvim-ts-autotag | main | `d7220b5` |
-| onedark.nvim | master | `eefd080` |
+| nvim-ts-autotag | main | `dbecc3d` |
+| onedark.nvim | master | `d2f3498` |
 | persistence.nvim | main | `b20b2a7` |
 | plenary.nvim | master | `74b06c6` |
 | render-markdown.nvim | main | `d0eec75` |
-| snacks.nvim | main | `e620d01` |
+| snacks.nvim | main | `c3c86b1` |
 | todo-comments.nvim | main | `31e3c38` |
-| tokyonight.nvim | main | `d8e9ca6` |
+| tokyonight.nvim | main | `d22bc9d` |
 | trouble.nvim | main | `2013559` |
 | ts-comments.nvim | main | `a59d609` |
 | which-key.nvim | main | `3aab214` |
