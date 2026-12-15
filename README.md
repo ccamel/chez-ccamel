@@ -143,6 +143,7 @@ The curated plugins behind my opinionated [Neovim](https://neovim.io/) setup, bu
 | mini.ai | main | `813d10a` |
 | mini.icons | main | `5d58117` |
 | mini.pairs | main | `e332261` |
+| mini.surround | main | `77f376b` |
 | neogit | master | `cfc6900` |
 | noice.nvim | main | `7bfd942` |
 | nui.nvim | main | `10fc361` |
