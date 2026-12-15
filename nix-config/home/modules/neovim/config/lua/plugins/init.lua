@@ -3,6 +3,10 @@ return {
     "aklt/plantuml-syntax",
   },
   {
+    "neovim/nvim-lspconfig",
+    opts = { servers = { nil_ls = { mason = false } } },
+  },
+  {
     "folke/snacks.nvim",
     opts = {
       dashboard = {

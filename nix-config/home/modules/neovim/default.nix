@@ -14,6 +14,9 @@
   home.packages = with pkgs; [
     gcc
     gnumake
+    nil
+    nixfmt
+    statix
     tree-sitter
     unzip
   ];

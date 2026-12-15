@@ -23,9 +23,10 @@ end
 require("lazy").setup({
   lockfile = lockfile,
   spec = {
-    -- add LazyVim and its Copilot extra
+    -- add LazyVim and its extras
     { "LazyVim/LazyVim", import = "lazyvim.plugins" },
     { import = "lazyvim.plugins.extras.ai.copilot" },
+    { import = "lazyvim.plugins.extras.lang.nix" },
     -- import/override with your plugins
     { import = "plugins" },
   },
