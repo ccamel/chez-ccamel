@@ -156,6 +156,7 @@ The curated plugins behind my opinionated [Neovim](https://neovim.io/) setup, bu
 | plantuml-syntax | master | `c14231d` |
 | plenary.nvim | master | `74b06c6` |
 | render-markdown.nvim | main | `d0eec75` |
+| SchemaStore.nvim | main | `064cb65` |
 | snacks.nvim | main | `c3c86b1` |
 | todo-comments.nvim | main | `31e3c38` |
 | tokyonight.nvim | main | `d22bc9d` |

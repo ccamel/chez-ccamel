@@ -4,7 +4,13 @@ return {
   },
   {
     "neovim/nvim-lspconfig",
-    opts = { servers = { nil_ls = { mason = false } } },
+    opts = {
+      servers = {
+        jsonls = { mason = false },
+        nil_ls = { mason = false },
+        yamlls = { mason = false },
+      },
+    },
   },
   {
     "folke/snacks.nvim",
