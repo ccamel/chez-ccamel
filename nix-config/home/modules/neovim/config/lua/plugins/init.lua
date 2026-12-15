@@ -3,6 +3,10 @@ return {
     "aklt/plantuml-syntax",
   },
   {
+    "gbprod/yanky.nvim",
+    opts = { ring = { storage = "memory", sync_with_numbered_registers = false } },
+  },
+  {
     "neovim/nvim-lspconfig",
     opts = {
       servers = {

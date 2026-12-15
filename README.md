@@ -164,6 +164,7 @@ The curated plugins behind my opinionated [Neovim](https://neovim.io/) setup, bu
 | trouble.nvim | main | `2013559` |
 | ts-comments.nvim | main | `a59d609` |
 | which-key.nvim | main | `3aab214` |
+| yanky.nvim | main | `edcbe0f` |
 <!-- END_GENERATED_NEOVIM_PLUGINS -->
 
 ### DevOps
