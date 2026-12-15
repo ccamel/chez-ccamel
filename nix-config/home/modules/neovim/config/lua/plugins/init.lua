@@ -1,5 +1,8 @@
 return {
   {
+    "aklt/plantuml-syntax",
+  },
+  {
     "folke/snacks.nvim",
     opts = {
       dashboard = {
