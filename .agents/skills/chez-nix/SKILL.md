@@ -49,14 +49,15 @@ under `nix-config/toolboxes/`.
 
 ## Verification
 
-1. Run `just check-fmt` and `nix run --inputs-from ./nix-config nixpkgs#statix -- check nix-config` after editing Nix.
-2. From `nix-config`, run `nix flake check --no-build .` for native evaluation.
-3. Evaluate the exact `nixosConfigurations.forge` or
+1. Run `just check-lua` after changing Lua files under `nix-config`; it runs both Stylua and Luacheck.
+2. Run `just check-fmt` and `nix run --inputs-from ./nix-config nixpkgs#statix -- check nix-config` after editing Nix.
+3. From `nix-config`, run `nix flake check --no-build .` for native evaluation.
+4. Evaluate the exact `nixosConfigurations.forge` or
    `darwinConfigurations.tinymac` attribute when cross-system inputs are
    unavailable.
-4. Build the changed host on its matching platform; CI covers both host
+5. Build the changed host on its matching platform; CI covers both host
    toplevels.
-5. For a changed shell, service, or configuration output, run its smallest
+6. For a changed shell, service, or configuration output, run its smallest
    non-destructive smoke check.
 
 If a cross-system check cannot run locally, report the exact failure rather than

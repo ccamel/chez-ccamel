@@ -17,10 +17,7 @@ vim.opt.rtp:prepend(lazypath)
 local lockfile = vim.fn.stdpath("state") .. "/lazy-lock.json"
 if vim.fn.filereadable(lockfile) == 0 then
   vim.fn.mkdir(vim.fn.stdpath("state"), "p")
-  vim.fn.writefile(
-    vim.fn.readfile(vim.fn.stdpath("config") .. "/lazy-lock.json"),
-    lockfile
-  )
+  vim.fn.writefile(vim.fn.readfile(vim.fn.stdpath("config") .. "/lazy-lock.json"), lockfile)
 end
 
 require("lazy").setup({
