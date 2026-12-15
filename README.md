@@ -35,7 +35,7 @@ The control plane for agent sessions, tool access, configuration, and observable
 | --- | --- |
 | [agtx v1.0.6](https://github.com/fynnfluegge/agtx) | Terminal-native development environment for coding agents. |
 | [herdr-core v0.1.20](https://github.com/herdrdev/herdr-core) | Persistent terminal runtime for coding agents. |
-| [OMP v19.6.0](https://github.com/can1357/oh-my-pi) | Terminal-first AI coding agent. |
+| [OMP v19.6.1](https://github.com/can1357/oh-my-pi) | Terminal-first AI coding agent. |
 
 ### Coding agents
 
