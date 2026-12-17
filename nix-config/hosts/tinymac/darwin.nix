@@ -41,7 +41,6 @@
       cleanup = "none";
       upgrade = false;
     };
-    casks = [ "ghostty" ];
   };
 
   home-manager = {

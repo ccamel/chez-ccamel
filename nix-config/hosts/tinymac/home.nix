@@ -10,7 +10,6 @@
     ../../home/modules/git-signing.nix
     ../../home/modules/git-mine.nix
     inputs.nix-index-database.homeModules.nix-index
-    ../../home/modules/ghostty
   ];
 
   home = {

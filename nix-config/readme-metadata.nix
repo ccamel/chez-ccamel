@@ -54,7 +54,6 @@ in
     (import ./home/modules/neovim/readme.nix { inherit pkgs; })
     (import ./home/modules/zsh/readme.nix { inherit pkgs; })
     (import ./home/modules/starship/readme.nix { inherit pkgs; })
-    (import ./home/modules/ghostty/readme.nix { inherit pkgs; })
   ];
   agentic = {
     description = "The pieces that make it mine:";

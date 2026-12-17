@@ -91,7 +91,6 @@ The terminal is home. These are the essential tools that define my everyday envi
 | [eza v0.23.5](https://eza.rocks/) | Modern replacement for ls. |
 | [fd v10.5.2](https://github.com/sharkdp/fd) | Fast, user-friendly file finder. |
 | [fzf v0.75.0](https://github.com/junegunn/fzf) | Fuzzy finder for the command line. |
-| [Ghostty v1.4.0](https://ghostty.org/) | Terminal emulator. |
 | [Git v2.56.1](https://git-scm.com/) | Distributed version control system. |
 | [GitHub CLI v2.106.1](https://cli.github.com/) | GitHub's command-line interface. |
 | [Glow v3.0.0](https://github.com/charmbracelet/glow) | Terminal markdown reader. |

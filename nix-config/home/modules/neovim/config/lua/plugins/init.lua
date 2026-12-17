@@ -22,9 +22,6 @@ return {
       dashboard = {
         enabled = false,
       },
-      image = {
-        enabled = vim.env.TERM_PROGRAM == "ghostty",
-      },
     },
   },
   {
