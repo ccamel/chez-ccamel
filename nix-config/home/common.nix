@@ -6,6 +6,7 @@
   };
   imports = [
     ./modules/agentic.nix
+    ./modules/herdr-reader.nix
     ./modules/cli.nix
     ./modules/git.nix
     ./modules/neovim

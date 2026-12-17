@@ -18,6 +18,7 @@
   home.packages = [ pkgs.chafa ];
 
   home.sessionVariables.CHEZ_CCAMEL_ROOT = "/home/chris/src/mine/chez-ccamel";
+  _module.args.herdrReaderModDir = "/mnt/c/Users/ccamel/.config/herdr-app/mods/reader";
 
   xdg.enable = true;
   xdg.configFile."rebar3/rebar.config".text = ''
