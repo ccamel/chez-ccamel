@@ -7,7 +7,7 @@
 [![powered by Nix][powered-by-nix-badge]][powered-by-nix-link]
 [![lint-nix-badge][lint-nix-badge]][lint-nix-workflow]
 [![build-nix-badge][build-nix-badge]][build-nix-workflow]
-[![commits-badge][commits-badge]][commits-page]
+[![release-badge][release-badge]][release-page]
 
 [powered-by-nix-badge]: https://img.shields.io/badge/Powered_by-Nix-5277C3.svg?style=for-the-badge&logo=nixos&logoColor=white
 [powered-by-nix-link]: https://nixos.org/
@@ -15,8 +15,8 @@
 [lint-nix-workflow]: https://github.com/ccamel/chez-ccamel/actions/workflows/lint-nix.yml
 [build-nix-badge]: https://img.shields.io/github/actions/workflow/status/ccamel/chez-ccamel/build-nix.yml?branch=main&label=Build%20%2F%20Nix&style=for-the-badge&logo=github
 [build-nix-workflow]: https://github.com/ccamel/chez-ccamel/actions/workflows/build-nix.yml
-[commits-badge]: https://img.shields.io/github/last-commit/ccamel/chez-ccamel/main?style=for-the-badge&logo=github&color=%237dcfff
-[commits-page]: https://github.com/ccamel/chez-ccamel/commits/main
+[release-badge]: https://img.shields.io/github/v/release/ccamel/chez-ccamel?style=for-the-badge&logo=github&color=%237dcfff
+[release-page]: https://github.com/ccamel/chez-ccamel/releases/latest
 
 If it's not here, it doesn't exist.
 
