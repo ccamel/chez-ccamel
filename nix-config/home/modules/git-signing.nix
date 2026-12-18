@@ -30,6 +30,8 @@ in
 
   services.gpg-agent = {
     enable = true;
+    defaultCacheTtl = 8 * 60 * 60;
+    maxCacheTtl = 8 * 60 * 60;
     pinentry.package = pkgs.pinentry-tty;
     extraConfig = "allow-loopback-pinentry";
   };
