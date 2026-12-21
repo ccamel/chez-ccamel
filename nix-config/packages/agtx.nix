@@ -5,18 +5,18 @@
 }:
 let
   # managed by update-resource
-  version = "1.0.6";
+  version = "1.0.7";
   source =
     {
       x86_64-linux = {
         url = "https://github.com/fynnfluegge/agtx/releases/download/v${version}/agtx-v${version}-x86_64-linux.tar.gz";
         # managed by update-resource
-        hash = "sha256-h/k/INwGm56jz5Je+GIBPBGCXUTtPi+UujH8t4SxKzM=";
+        hash = "sha256-PK4CCwRUusp7eGS1HPLMGPOpafC5ldmRsM3Ef+6697A=";
       };
       aarch64-darwin = {
         url = "https://github.com/fynnfluegge/agtx/releases/download/v${version}/agtx-v${version}-aarch64-darwin.tar.gz";
         # managed by update-resource
-        hash = "sha256-UcHrcPgpPkGGe73Caai+86ssRXUcSDCKQpLeGx5cMuM=";
+        hash = "sha256-UCe6UcKM0KB9vT+ciP6UNn+iyFsqskzUG8DvuguPA38=";
       };
     }
     .${stdenvNoCC.hostPlatform.system}
