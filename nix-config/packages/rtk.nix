@@ -5,18 +5,18 @@
 }:
 let
   # managed by update-resource
-  version = "1.3.0";
+  version = "1.4.0";
   source =
     {
       x86_64-linux = {
         url = "https://github.com/rtk-ai/rtk/releases/download/v${version}/rtk-x86_64-unknown-linux-musl.tar.gz";
         # managed by update-resource
-        hash = "sha256-ze+EExEVkmoanEKqTsJM2t+sQw11f5BCTTwHh2qoMWM=";
+        hash = "sha256-3oS9NCZtC894t6M8lOYDYRrSnfPqz4zCTOxBFGbRQck=";
       };
       aarch64-darwin = {
         url = "https://github.com/rtk-ai/rtk/releases/download/v${version}/rtk-aarch64-apple-darwin.tar.gz";
         # managed by update-resource
-        hash = "sha256-+BXt5NGSlBUPtNXNa+M3ogB6xiG40/Zp9cnc55lu8TQ=";
+        hash = "sha256-/CnASQMm8aFlKD9cq1oz9BhJ8T8bGuyfFj3KtHFccEQ=";
       };
     }
     .${stdenvNoCC.hostPlatform.system}

@@ -45,8 +45,8 @@ The interchangeable specialist CLIs run within the wider workflow.
 | --- | --- |
 | [Antigravity CLI v1.5.29](https://antigravity.google/product/antigravity-cli) | Google's terminal-native agentic coding CLI. |
 | [Claude Code v2.1.331](https://docs.anthropic.com/en/docs/claude-code/overview) | Anthropic's agentic coding CLI. |
-| [Codex v0.175.0](https://openai.com/codex/) | OpenAI coding agent. |
-| [GitHub Copilot CLI v1.0.118](https://github.com/github/copilot-cli) | GitHub Copilot coding agent. |
+| [Codex v0.177.4](https://openai.com/codex/) | OpenAI coding agent. |
+| [GitHub Copilot CLI v1.0.125](https://github.com/github/copilot-cli) | GitHub Copilot coding agent. |
 
 ### Extensions and integrations
 
@@ -66,12 +66,12 @@ Tools for coordination, context, inspection, and efficient terminal output.
 | Component | Role |
 | --- | --- |
 | [agent-top v0.32.1](https://agenttop.dev/) | Terminal dashboard for local coding agents. |
-| [APM v0.40.2](https://github.com/microsoft/apm) | Dependency manager for AI agent configuration. |
+| [APM v1.0.0](https://github.com/microsoft/apm) | Dependency manager for AI agent configuration. |
 | [Hugging Face CLI v2.4.0](https://huggingface.co/docs/huggingface_hub/guides/cli) | Manage Hugging Face Hub models, datasets, Spaces, authentication, and downloads. |
 | [Livediff v3.4.0](https://github.com/SoCkEt7/Livediff) | Watch file diffs live in the terminal. |
-| [Ollama v0.40.21](https://ollama.com/) | Run local large language models. |
+| [Ollama v0.40.22](https://ollama.com/) | Run local large language models. |
 | [QMD v2.9.0](https://github.com/tobi/qmd) | On-device search engine for markdown notes, meeting transcripts, and knowledge bases. |
-| [rtk v1.3.0](https://github.com/rtk-ai/rtk) | Command-output optimizer. |
+| [rtk v1.4.0](https://github.com/rtk-ai/rtk) | Command-output optimizer. |
 <!-- END_GENERATED_AGENTIC -->
 
 ### Core
@@ -87,18 +87,18 @@ The terminal is home. These are the essential tools that define my everyday envi
 | [curl v8.23.0](https://curl.se/) | Command-line HTTP client. |
 | [direnv v2.38.2](https://direnv.net/) | Directory-scoped environment variables. |
 | [Dust v1.2.7](https://github.com/bootandy/dust) | Intuitive disk usage analyzer. |
-| [ExifTool v13.60](https://exiftool.org/) | Command-line toolkit for metadata manipulation. |
+| [ExifTool v13.68](https://exiftool.org/) | Command-line toolkit for metadata manipulation. |
 | [eza v0.23.5](https://eza.rocks/) | Modern replacement for ls. |
 | [fd v10.5.2](https://github.com/sharkdp/fd) | Fast, user-friendly file finder. |
 | [fzf v0.75.0](https://github.com/junegunn/fzf) | Fuzzy finder for the command line. |
 | [Git v2.56.1](https://git-scm.com/) | Distributed version control system. |
-| [GitHub CLI v2.106.1](https://cli.github.com/) | GitHub's command-line interface. |
+| [GitHub CLI v2.108.0](https://cli.github.com/) | GitHub's command-line interface. |
 | [Glow v3.0.0](https://github.com/charmbracelet/glow) | Terminal markdown reader. |
 | [ImageMagick v7.1.2-36](https://imagemagick.org/) | Command-line toolkit for image manipulation. |
 | [jq v1.8.2](https://jqlang.org/) | Command-line JSON processor. |
 | [kdbx v0.14.0](https://github.com/daxartio/kdbx) | Terminal password manager for KDBX databases. |
 | [lazydocker v0.25.2](https://github.com/jesseduffield/lazydocker) | Terminal UI for Docker. |
-| [Lig v1.4.10](https://github.com/KevenGoncalves/lig) | IDE-style autocomplete for the terminal. |
+| [Lig v1.4.11](https://github.com/KevenGoncalves/lig) | IDE-style autocomplete for the terminal. |
 | [Neovim v0.12.7](https://neovim.io/) | Editor built around LazyVim. |
 | [poppler-utils v26.11.0](https://poppler.freedesktop.org/) | Command-line utilities for PDF inspection and extraction. |
 | [Python v3.14.10](https://www.python.org/) | General-purpose programming language. |
